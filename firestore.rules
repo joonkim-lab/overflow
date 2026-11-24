@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // ▼ 승인 권한을 줄 구글 계정 이메일로 바꾸세요 (여러 개 가능)
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['ADMIN_EMAIL_1', 'ADMIN_EMAIL_2'];
+    }
+
+    // RSVP: 손님은 쓰기만, 읽기는 관리자만 (연락처 보호)
+    match /rsvps/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['name','phone','date','guests','msg','uid','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
+        && request.resource.data.date in ['12월 4일(금)', '12월 5일(토)']
+        && request.resource.data.guests is int && request.resource.data.guests >= 1 && request.resource.data.guests <= 10
+        && request.resource.data.msg is string && request.resource.data.msg.size() <= 300
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // MOMENTS: 누구나 '대기' 상태로만 올림 → 관리자가 승인해야 공개
+    match /moments/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['name','caption','img','status','uid','createdAt'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.img is string
+        && request.resource.data.img.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')
+        && request.resource.data.img.size() < 900000
+        && request.resource.data.name.size() <= 30
+        && request.resource.data.caption.size() <= 80
+        && request.resource.data.createdAt == request.time;
+      allow read: if resource.data.status == 'approved' || isAdmin();
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin();
+    }
+  }
+}
