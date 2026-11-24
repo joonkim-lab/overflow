@@ -27,7 +27,8 @@
 |---|---|
 | 미리보기 (Claude 아티팩트) | ✅ 공개 링크로 작가들에게 공유 중 — https://claude.ai/artifact/Cb6B6zCK7Auwb7EtZ6s7zA |
 | 미리보기의 저장 기능 | ❌ RSVP·사진은 저장 안 됨 (아티팩트는 외부 서버 연결이 막혀 있음) |
-| 실제 배포 (GitHub Pages + Firebase) | ⏳ **아직 안 함** — 코드는 준비됨, 4장 순서대로 하면 됨 |
+| Firebase (RSVP·사진 저장) | ✅ 설정 완료 — 프로젝트 `overflow-exhibition` |
+| GitHub Pages 배포 | ⏳ 저장소는 만들었고, 파일 업로드와 Pages 켜기가 남음 |
 
 ---
 
@@ -48,14 +49,19 @@
 
 ## 4. 남은 일 (우선순위 순)
 
-1. **관람 시간 확정** → `index.html` ABOUT > INFORMATION의 "시간: 미정" 교체
-2. **작가 노트 받기** → 황수아, 이예담 (지금은 임시 문구 + "작가 노트는 준비 중입니다")
-3. **Firebase 프로젝트 만들기** (README 1장)
-   - ⚠️ Firestore 위치는 `asia-northeast3(서울)` — **한 번 정하면 못 바꿈**
-   - Authentication: 익명 + Google 켜기
-4. **firestore.rules** 의 `ADMIN_EMAIL_1/2` 를 승인 담당자 구글 계정으로 교체 후 콘솔에 게시
-5. **GitHub Pages 배포** (joonkim-lab 조직) + Firebase 승인된 도메인에 `joonkim-lab.github.io` 추가
-6. 배포 후 실제 폰(아이폰 사파리·카카오톡 브라우저)에서 RSVP·사진 업로드 테스트
+1. **파일을 GitHub 저장소 `joonkim-lab/overflow`에 올리고 Pages 켜기** (Settings > Pages > Branch `main`)
+2. 배포 후 실제 폰(아이폰 사파리·카카오톡 브라우저)에서 RSVP·사진 업로드·`#admin` 승인 테스트
+3. **관람 시간 확정** → `index.html` ABOUT > INFORMATION의 "시간: 미정" 교체
+4. **작가 노트 받기** → 황수아, 이예담 (지금은 임시 문구 + "작가 노트는 준비 중입니다")
+
+### 이미 끝난 것 (2026-11-25)
+- GitHub: 저장소 `joonkim-lab/overflow`(공개) 생성, `merielkim` 협업자 추가, Claude GitHub 앱에 이 저장소 접근 허용
+- Firebase 프로젝트 `overflow-exhibition` 생성 (소유 계정 joon.kim@educlesia.com · 무료 Spark · Gemini/애널리틱스 끔)
+- Firestore: Standard · **서울(asia-northeast3)** · `firestore.rules` 게시 완료
+- Authentication: 익명 + Google 켬, 승인된 도메인에 `joonkim-lab.github.io` 추가
+- 웹 앱 `overflow-web` 등록 → 설정값을 `index.html`의 `window.FIREBASE_CONFIG`에 넣음
+- 관리자(사진 승인·RSVP 열람): joon.kim@educlesia.com, creativemeriel@gmail.com
+  - 바꾸려면 `firestore.rules` 수정 후 Firebase 콘솔 > Firestore > 규칙에 다시 게시
 
 ---
 

@@ -2,11 +2,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
 
-    // ▼ 승인 권한을 줄 구글 계정 이메일로 바꾸세요 (여러 개 가능)
+    // 사진 승인·RSVP 명단을 볼 수 있는 관리자 구글 계정
     function isAdmin() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email in ['ADMIN_EMAIL_1', 'ADMIN_EMAIL_2'];
+        && request.auth.token.email in ['joon.kim@educlesia.com', 'creativemeriel@gmail.com'];
     }
 
     // RSVP: 손님은 쓰기만, 읽기는 관리자만 (연락처 보호)
