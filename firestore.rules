@@ -12,11 +12,15 @@ service cloud.firestore {
     // RSVP: 손님은 쓰기만, 읽기는 관리자만 (연락처 보호)
     match /rsvps/{id} {
       allow create: if request.auth != null
-        && request.resource.data.keys().hasOnly(['name','phone','date','guests','msg','uid','createdAt'])
+        && request.resource.data.keys().hasOnly(['name','phone','date','times','host','guests','msg','uid','createdAt'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
         && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
-        && request.resource.data.date in ['12월 4일(금)', '12월 5일(토)']
+        && request.resource.data.date in ['12월 4일(금)', '12월 5일(토)', '12월 4일(금) · 5일(토)']
+        && request.resource.data.times is list && request.resource.data.times.size() >= 1 && request.resource.data.times.size() <= 8
+        && request.resource.data.times.hasOnly(['금 14:00','금 15:00','금 16:00','금 17:00','토 11:00','토 12:00','토 13:00','토 14:00'])
+        && request.resource.data.host is list && request.resource.data.host.size() >= 1 && request.resource.data.host.size() <= 6
+        && request.resource.data.host.hasOnly(['김하원','황수아','이승주','이예담','박소윤','그 외'])
         && request.resource.data.guests is int && request.resource.data.guests >= 1 && request.resource.data.guests <= 10
         && request.resource.data.msg is string && request.resource.data.msg.size() <= 300
         && request.resource.data.createdAt == request.time;

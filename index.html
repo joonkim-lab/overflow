@@ -11,7 +11,7 @@
 window.FIREBASE_CONFIG={apiKey:"AIzaSyC7p1V8IC1Zlg8lF8oG-CumXyPCiGjNTaQ",authDomain:"overflow-exhibition.firebaseapp.com",projectId:"overflow-exhibition",storageBucket:"overflow-exhibition.firebasestorage.app",messagingSenderId:"575212579004",appId:"1:575212579004:web:60f4e5f68267e9fbbe08b9"};
 </script>
 <style>
-:root{--ultra:#1A36B0;--deep:#0E1F6E;--blue:#3F5FE0;--lilac:#B6A6FF;--lime:#D7FF3C;--coral:#FF6A4D;--sky:#8FD3FF;--mist:#EEF1FD;--stone:#5E5E5E;--ink:#111;--line:#E6E7EC;
+:root{--ultra:#1A40C3;--deep:#0E1F6E;--blue:#3F5FE0;--lilac:#B6A6FF;--lime:#D7FF3C;--coral:#FF6A4D;--sky:#8FD3FF;--mist:#EEF1FD;--stone:#5E5E5E;--paper:#EDEDED;--ink:#111;--line:#E6E7EC;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#d9dbe4}
@@ -19,7 +19,7 @@ body{font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink);-webkit-fo
 .app{max-width:480px;min-height:100vh;margin:0 auto;background:#fff;position:relative;overflow:hidden}
 .osw{font-family:"Oswald","Noto Sans KR",sans-serif;text-transform:uppercase}
 .fill{color:var(--ultra)}
-.stone{color:var(--coral)}
+.stone{color:var(--ultra)}
 
 #splash{position:fixed;inset:0;background:#fff;z-index:50;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
 #splash.hide{opacity:0;pointer-events:none}
@@ -27,10 +27,10 @@ body{font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink);-webkit-fo
 .logo .a{font-family:Oswald;font-weight:700;font-size:78px;letter-spacing:-.01em;display:block;transform:scaleY(1.25)}
 .logo .b{font-family:Oswald;font-weight:600;font-size:52px;display:block;margin-top:22px;transform:scaleY(1.25)}
 
-.bar{background:var(--lilac);padding:calc(14px + var(--safe-t)) 22px 13px;display:flex;align-items:baseline;gap:8px;border-bottom:1px solid rgba(255,255,255,.4);position:sticky;top:0;z-index:5}
-.bar .a{font-family:Oswald;font-weight:700;font-size:25px;color:var(--deep)}
-.bar .b{font-family:Oswald;font-weight:300;font-size:25px;color:var(--deep)}.bar .c{font-family:Oswald;font-weight:600;font-size:25px;color:var(--deep)}
-.back{margin-left:auto;white-space:nowrap;background:none;border:0;font:700 14px "Noto Sans KR";cursor:pointer;color:var(--deep);display:none}
+.bar{background:#fff;padding:calc(14px + var(--safe-t)) 22px 13px;display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar .a{font-family:Oswald;font-weight:700;font-size:25px;color:var(--ultra)}
+.bar .b{font-family:Oswald;font-weight:300;font-size:25px;color:var(--ultra)}.bar .c{font-family:Oswald;font-weight:600;font-size:25px;color:var(--ultra)}
+.back{margin-left:auto;white-space:nowrap;background:none;border:0;font:700 14px "Noto Sans KR";cursor:pointer;color:var(--ultra);display:none}
 .view-sub .back{display:block}
 
 .hero{background:var(--ultra);color:#fff;position:relative;height:540px;overflow:hidden}
@@ -40,15 +40,12 @@ body{font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink);-webkit-fo
 .hero .meta{position:absolute;right:22px;top:186px;text-align:right;z-index:3}
 .hero .meta .v{color:var(--lime);font-family:Oswald;font-weight:600;font-size:19px;letter-spacing:.02em;text-transform:lowercase}
 .hero .meta .d{font-family:Oswald;font-weight:700;font-size:50px;line-height:1;letter-spacing:-.01em}
-.limeblk{position:absolute;left:-8px;top:300px;width:52%;height:280px;background:var(--lime);transform:rotate(-1.5deg);transform-origin:top left}
-.coralblk{position:absolute;left:40%;top:420px;width:34%;height:160px;background:var(--coral);transform:rotate(4deg)}
-.lilacblk{position:absolute;right:-20px;top:478px;width:22%;height:70px;background:var(--lilac);transform:rotate(-6deg)}
 .flowblk{position:absolute;left:-14px;top:300px;width:45%;height:300px;background:url(foam.jpg) center/cover;transform:rotate(-2deg);transform-origin:top left}
 .hero .names{z-index:3;position:absolute;right:22px;bottom:150px;text-align:right;font-size:12px;line-height:1.7;opacity:.92;font-family:Oswald;letter-spacing:.06em}
 .hw{position:relative}
 .hero .t1,.hero .meta,.hero .names{z-index:3}
 .mo-head{padding:22px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.7;color:#333}
-.mo-up{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:14px;padding:18px 20px;border:0;background:var(--lime);color:var(--ink);font-family:Oswald;font-weight:700;font-size:20px;letter-spacing:.04em;cursor:pointer}
+.mo-up{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:14px;padding:18px 20px;border:0;background:var(--ultra);color:#fff;font-family:Oswald;font-weight:700;font-size:20px;letter-spacing:.04em;cursor:pointer}
 .mo-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
 .mo-grid figure{background:#fff;margin:0}
 .mo-grid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--mist)}
@@ -75,34 +72,29 @@ body{font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink);-webkit-fo
 .sum span{background:var(--mist);color:var(--ultra);padding:6px 10px;font-size:13px;font-weight:700}
 .toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;font-size:14px;z-index:60;display:none;max-width:90%}
 .toast.on{display:block}
-.posterimg{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.heroposter{background:#EDEDED}
+.heroposter img{display:block;width:100%;height:auto}
 .strip{background:var(--ultra);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
 .strip b{font-family:Oswald;font-weight:600;font-size:30px;letter-spacing:.01em}
 .strip span{font-size:12px;text-align:right;line-height:1.5;opacity:.9}
 
 .menu a{display:flex;align-items:center;justify-content:space-between;padding:28px 22px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
 .menu a span{font-family:Oswald;font-weight:600;font-size:34px;letter-spacing:.005em;color:var(--ink);line-height:1}
-.menu a span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:12px;vertical-align:6px;background:var(--c)}
+.menu a span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:12px;vertical-align:6px;background:var(--ultra)}
 .menu a small{display:block;font-family:"Noto Sans KR";font-size:12px;font-weight:500;color:#888;margin-top:6px}
 .arrow{width:44px;height:24px;flex:none}
 .menu a:active{background:var(--mist)}
-.band{display:block;background:var(--lime);color:var(--ink);text-decoration:none;padding:22px;text-align:center}
-.band b{display:block;font-family:Oswald;font-weight:700;font-size:28px;letter-spacing:.01em}
-.band i{font-style:normal;font-size:12px;font-weight:500}
-.foot{background:var(--coral);color:var(--ink);padding:26px 22px calc(30px + var(--safe-b));text-align:center}
+.foot{position:relative;overflow:hidden;background:var(--paper);color:var(--ultra);padding:26px 22px calc(30px + var(--safe-b));text-align:center}
+.foot::before{content:"";position:absolute;left:-90px;bottom:-60px;width:210px;height:120px;background:url(grain-b.png) center/100% 100%}
+.foot b,.foot i{position:relative}
 .foot b{display:block;font-family:"Noto Sans KR";font-weight:900;font-size:22px;letter-spacing:-.04em}
 .foot i{font-style:normal;font-size:12px}
 
 .page{display:none}.page.on{display:block}
-.ph{position:relative;background:var(--ultra);color:#fff;padding:26px 22px 28px;overflow:hidden}
-.ph h1{font-family:Oswald;font-weight:700;font-size:60px;line-height:.9;position:relative;z-index:1}
-.ph p{font-size:13px;margin-top:10px;opacity:.85;position:relative;z-index:1}
-#p-artists .ph{background:var(--coral);color:var(--ink)}
-#p-rsvp .ph{background:var(--lime);color:var(--ink)}
-#p-map .ph{background:var(--lilac);color:var(--ink)}
-#p-moments .ph{background:var(--sky);color:var(--ink)}#p-moments .ph::after{background:var(--coral)}
-.ph::after{content:"";position:absolute;right:-18px;bottom:-34px;width:130px;height:110px;background:var(--lime);transform:rotate(-5deg)}
-#p-artists .ph::after{background:var(--ultra)}#p-rsvp .ph::after{background:var(--coral)}#p-map .ph::after{background:var(--lime)}
+.ph{position:relative;background:var(--ultra);color:#fff;padding:18px 22px 18px;overflow:hidden}
+.ph h1{font-family:Oswald;font-weight:700;font-size:46px;line-height:.95;position:relative;z-index:1}
+.ph p{font-size:13px;margin-top:6px;opacity:.9;position:relative;z-index:1}
+.ph::after{content:"";position:absolute;right:-56px;top:-34px;width:190px;height:130px;background:url(grain-w.png) center/100% 100%}
 .sec{padding:26px 22px;border-bottom:1px solid var(--line)}
 .sec h2{font-family:Oswald;font-weight:600;font-size:14px;letter-spacing:.14em;color:var(--blue);margin-bottom:12px}
 .sec p{font-size:15px;line-height:1.85;color:#222}
@@ -115,9 +107,8 @@ body{font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink);-webkit-fo
 
 .artist{width:100%;display:flex;align-items:center;gap:16px;padding:20px 22px;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;cursor:pointer}
 .artist:active{background:var(--mist)}
-.idx{font-family:Oswald;font-weight:300;font-size:40px;color:var(--blue);width:46px;flex:none;line-height:1}
-.artist:nth-child(1) .idx{color:var(--ultra)}.artist:nth-child(2) .idx{color:var(--coral)}.artist:nth-child(3) .idx{color:#9CC400}.artist:nth-child(4) .idx{color:#8A74F0}.artist:nth-child(5) .idx{color:#3BA6E8}
-.artist .idx{font-weight:600}
+.idx{font-family:Oswald;font-weight:600;font-size:40px;color:var(--blue);width:46px;flex:none;line-height:1}
+.artist .idx{color:var(--ultra)}
 .artist .nm{font-family:Oswald;font-weight:600;font-size:24px;color:var(--ink);line-height:1.1}
 .artist .ko{font-size:13px;color:#666;margin-top:3px}
 .artist .md{font-size:12px;color:var(--blue);margin-top:4px;font-weight:500}
@@ -127,8 +118,38 @@ body{font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink);-webkit-fo
 .modal.on{display:flex}
 .sheet{background:#fff;width:100%;max-width:480px;max-height:88vh;overflow:auto;padding-bottom:calc(24px + var(--safe-b))}
 .sheet .top{position:relative;height:120px;overflow:hidden}
-.sheet .top{background:var(--ultra)}.sheet .top::before{content:"";position:absolute;right:-20px;top:-10px;width:120px;height:150px;background:var(--lime);transform:rotate(8deg)}.sheet .top::after{content:"";position:absolute;right:70px;bottom:-30px;width:90px;height:70px;background:var(--coral);transform:rotate(-6deg)}
+.sheet .top{background:var(--ultra)}.sheet .top::after{content:"";position:absolute;right:-56px;top:-34px;width:190px;height:130px;background:url(grain-w.png) center/100% 100%}
 .sheet .top b{z-index:1;position:absolute;left:22px;bottom:14px;font-family:Oswald;font-weight:700;font-size:40px;color:#fff;line-height:1}
+.sheet .top.hasbanner{height:auto;aspect-ratio:3.2/1;background-size:cover;background-position:center}
+.sheet .top.hasbanner::after{display:none}
+.sheet .top.hasbanner b{text-shadow:0 1px 3px rgba(0,10,40,.7),0 0 14px rgba(0,10,40,.6)}
+.cv{display:flex;gap:16px;align-items:flex-start}
+.cv ul{flex:1;min-width:0}
+.cvl{flex:none;width:104px}
+.ig{flex-wrap:wrap}
+.ig{display:flex;align-items:center;gap:3px;margin-top:8px;color:var(--ultra);text-decoration:none;font-size:10.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.ig svg{flex:none}
+.ig em{font-style:normal;font-size:9px;letter-spacing:.04em;opacity:.75}
+.ig span{overflow-wrap:anywhere;line-height:1.2}
+.cv ul li:first-child{border-top:0;padding-top:0}
+.idphoto{flex:none;display:block;width:104px;height:134px;object-fit:cover;background:var(--paper)}
+.work{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.ph-sq{flex:none;width:112px;height:112px;background:var(--paper);border:1.5px dashed #9aa6d8;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ultra)}
+.ph-sq{text-align:center}.ph-sq span{font-weight:700;font-size:13px;line-height:1.3;padding:0 6px}
+.ph-sq small{font-size:11px;color:#777;margin-top:4px}
+.work .wt b{display:block;font-size:13px;color:var(--ultra);margin-bottom:2px}
+.work .wt p{font-size:14px;line-height:1.75}
+.ph-sq.pic{border:0;object-fit:cover;display:block}
+.winfo2{font-size:12px!important;line-height:1.6!important;color:#666;margin:-4px 0 16px}
+.work2{margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.work2 .work{margin-bottom:12px;align-items:center}
+.work2 .wt .wtitle{font-size:17px;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:6px}
+.work2 .wt .winfo{font-size:12px;line-height:1.6;color:#666}
+.wdesc{font-size:14px!important;line-height:1.8!important;margin-top:10px}
+.wdesc b{display:block;font-family:Oswald;font-weight:600;font-size:13px;letter-spacing:.06em;color:var(--ultra);margin-bottom:2px}
+.idphoto.empty{border:1.5px dashed #9aa6d8;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ultra);font-size:13px;font-weight:700}
+.idphoto.empty small{font-size:11px;color:#777;font-weight:400;margin-top:4px}
+.after{margin-top:0}
 .sheet .in{padding:20px 22px}
 .sheet .sub{font-size:13px;color:#666}
 .sheet h4{font-family:Oswald;font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--blue);margin:22px 0 8px}
@@ -146,10 +167,18 @@ textarea{resize:none;height:84px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1.5px solid var(--ultra);background:#fff;color:var(--ultra);padding:11px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .chip.on{background:var(--ultra);color:#fff}
+.thint{font-size:13px;color:#666;margin-bottom:4px}
+.dayhd{display:flex;align-items:baseline;gap:10px;margin:16px 0 8px}
+.dayhd b{font-family:Oswald;font-weight:600;font-size:18px;color:var(--ultra);letter-spacing:.04em}
+.dayhd span{font-size:13px;color:#555}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+form label.slot{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);padding:13px 12px;margin:0;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:700;letter-spacing:0;color:#222;cursor:pointer;background:#fff;white-space:nowrap}
+.slot input{width:18px;height:18px;margin:0;accent-color:var(--ultra);flex:none}
+form label.slot:has(input:checked){border-color:var(--ultra);color:var(--ultra)}
 .step{display:flex;align-items:center;border:1.5px solid var(--ultra);width:max-content}
 .step button{width:48px;height:48px;border:0;background:#fff;color:var(--ultra);font-size:22px;cursor:pointer}
 .step output{width:56px;text-align:center;font-family:Oswald;font-weight:600;font-size:22px;color:var(--ultra)}
-.submit{margin-top:32px;width:100%;padding:20px 22px;border:0;background:var(--ultra);color:var(--lime);font-family:Oswald;font-weight:600;font-size:22px;letter-spacing:.04em;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.submit{margin-top:32px;width:100%;padding:20px 22px;border:0;background:var(--ultra);color:#fff;font-family:Oswald;font-weight:600;font-size:22px;letter-spacing:.04em;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .err{color:#c0262d;font-size:13px;margin-top:10px;min-height:18px}
 .done{display:none;padding:40px 22px 50px}
 .done.on{display:block}
@@ -157,12 +186,27 @@ textarea{resize:none;height:84px}
 .done p{font-size:15px;line-height:1.7;margin-top:14px}
 
 .addr{margin:22px;padding:26px 22px;position:relative;overflow:hidden;color:#fff;background:var(--ultra)}
-.addr::after{content:"";position:absolute;right:-40px;top:-30px;width:150px;height:220px;background:var(--coral);transform:rotate(-12deg)}
+.addr::after{content:"";position:absolute;right:-60px;bottom:-18px;width:250px;height:104px;background:url(wave-w.png) center/100% 100%;opacity:.9}
 .addr *{position:relative;z-index:1}
 .addr small{font-family:Oswald;letter-spacing:.14em;font-size:12px;opacity:.8}
 .addr b{display:block;font-family:Oswald;font-weight:600;font-size:34px;margin:6px 0 10px}
 .addr p{font-size:15px;line-height:1.6}
-.copy{margin-top:16px;background:var(--lime);color:var(--ultra);border:0;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.copy{margin-top:16px;background:var(--paper);color:var(--ultra);border:0;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.gnote{font-size:14px!important;color:#555!important;margin-bottom:6px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-top:1px solid var(--line);text-decoration:none;color:#111}
+.prow b{display:block;font-size:15px;font-weight:700}
+.prow small{display:inline-block;margin-top:5px;font-size:11px;font-weight:700;color:var(--ultra);border:1px solid var(--ultra);padding:1px 7px}
+.prow i{font-style:normal;font-weight:700;font-size:14px;color:var(--ultra);white-space:nowrap}
+.walk{display:flex;align-items:center;gap:18px}
+.walk b{font-family:Oswald;font-weight:600;font-size:54px;line-height:1;color:var(--ultra)}
+.walk b small{font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;margin-left:3px}
+.walk p{font-size:15px;line-height:1.6}
+.notice{list-style:none;padding:0;margin:0}
+.notice li{position:relative;padding:0 0 14px 18px;font-size:15px;line-height:1.75;color:#222}
+.notice li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;background:var(--ultra)}
+.notice li:last-child{padding-bottom:0}
+.notice b{font-weight:700}
+.nbtn{display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px;padding:15px 18px;background:var(--ultra);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
 .btns{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .btns a{padding:18px 22px;font-weight:700;font-size:15px;color:var(--ultra);text-decoration:none;border-right:1px solid var(--line)}
 .btns a:last-child{border-right:0}
@@ -179,20 +223,13 @@ textarea{resize:none;height:84px}
 
   <!-- HOME -->
   <main class="page on" id="p-home">
-    <div class="hw">
-    <section class="hero">
-      <div class="t1"><b>OVERFLOW</b><i>EXHIBITION</i></div>
-      <div class="meta"><div class="v">um gallery</div><div class="d">2026.12.4–12.5</div></div>
-      <div class="limeblk"></div><div class="lilacblk"></div><div class="coralblk"></div>
-      <div class="names">HAWON KIM · SUA HWANG<br>SEUNGJU LEE · YEDAM LEE<br>SOYUN PARK</div>
-    </section>
-    </div>
+    <div class="heroposter"><img src="poster.jpg" alt="OVERFLOW EXHIBITION 포스터 — UM GALLERY, 서울 강남구 도산대로25길 35 3층, 2026년 12월 4–5일. Hawon Kim, Sua Hwang, Seungju Lee, Yedam Lee, Soyun Park"></div>
     <nav class="menu">
-      <a href="#about" style="--c:var(--ultra)"><span>ABOUT<small>전시 소개 · 관람 정보</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
-      <a href="#artists" style="--c:var(--coral)"><span>ARTISTS<small>참여 작가 5인</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
-      <a href="#moments" style="--c:var(--sky)"><span>MOMENTS<small>관람객 사진</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
-      <a href="#map" style="--c:var(--lilac)"><span>MAP<small>오시는 길</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
-      <a href="#rsvp" style="--c:#B5E000"><span>RSVP<small>방문 신청</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
+      <a href="#about"><span>ABOUT<small>전시 소개 · 관람 정보</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
+      <a href="#artists"><span>ARTISTS<small>참여 작가 5인</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
+      <a href="#moments"><span>MOMENTS<small>관람객 사진</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
+      <a href="#map"><span>MAP<small>오시는 길</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
+      <a href="#rsvp"><span>RSVP<small>방문 신청</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
     </nav>
     <div class="foot"><b>다섯 개의 넘쳐흐름, 하나의 물결</b><i>그림 · 옷 · 조형물 · 사진 — 5인 공동 전시</i></div>
   </main>
@@ -208,18 +245,25 @@ textarea{resize:none;height:84px}
       <p>이 작품들은 지금의 우리만 만들 수 있는 것들입니다. 물결 위의 빛이 같은 무늬를 두 번 그리지 않듯, 지금 우리가 느끼는 감정과 고민도 다시 오지 않기 때문입니다.</p>
     </div>
     <div class="sec">
-      <h2>POSTER</h2>
-      <img class="posterimg" src="poster.jpg" alt="OVERFLOW EXHIBITION 포스터"><p style="margin-top:14px">각자의 그릇에서 흘러나온 물(생각의 결과물, 곧 작품)이 서로의 그릇으로 넘어가 섞이는 것이 아니라, 서로의 물이 합쳐져 하나를 이루는 모습을 담았습니다.</p>
-    </div>
-    <div class="sec">
       <h2>INFORMATION</h2>
       <dl class="kv">
         <dt>기간</dt><dd>2026. 12. 4(금) – 12. 5(토)</dd>
-        <dt>시간</dt><dd>미정<span class="tbd">입력 예정</span></dd>
+        <dt>시간</dt><dd>4일(금) 오후 2시 – 오후 6시<br>5일(토) 오전 11시 – 오후 3시</dd>
         <dt>장소</dt><dd>UM갤러리 3층<br>서울 강남구 도산대로25길 35</dd>
         <dt>작가</dt><dd>김하원, 황수아, 이승주, 이예담, 박소윤</dd>
+        <dt>분야</dt><dd>회화 · 패션 · 조형 · 사진</dd>
         <dt>관람</dt><dd>무료 · 사전 RSVP</dd>
       </dl>
+    </div>
+    <div class="sec">
+      <h2>NOTICE</h2>
+      <ul class="notice">
+        <li><b>화환은 받지 않습니다.</b> 축하해 주시는 마음만 감사히 받겠습니다.</li>
+        <li><b>작품은 눈으로만 감상해 주세요.</b> 손으로 만지거나 기대면 작품이 상할 수 있습니다.</li>
+        <li><b>음식물과 음료는 전시장 밖에서 드셔 주세요.</b></li>
+        <li><b>사진 촬영은 자유입니다.</b> 작품 사진을 많이 찍어서 MOMENTS에 꼭 올려 주세요.
+          <a class="nbtn" href="#moments">MOMENTS에 사진 올리기 <span>→</span></a></li>
+      </ul>
     </div>
   </main>
 
@@ -231,23 +275,26 @@ textarea{resize:none;height:84px}
 
   <!-- RSVP -->
   <main class="page" id="p-rsvp">
-    <div class="ph"><h1>RSVP</h1><p>방문 예정일을 알려주세요</p></div>
+    <div class="ph"><h1>RSVP</h1><p>오실 날짜와 시간을 알려주세요</p></div>
     <form id="form" novalidate>
       <label>NAME *</label>
       <input id="f-name" placeholder="이름" autocomplete="name">
       <label>PHONE *</label>
       <input id="f-phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
-      <label>DATE *</label>
-      <div class="chips" id="f-date">
-        <button type="button" class="chip" data-v="12월 4일(금)">12.04 FRI</button>
-        <button type="button" class="chip" data-v="12월 5일(토)">12.05 SAT</button>
+      <label>DATE · TIME *</label>
+      <p class="thint">오실 날짜의 시간대를 체크해 주세요. 여러 개 골라도 됩니다.</p>
+      <div id="f-time"></div>
+      <label>INVITED BY *</label>
+      <p class="thint" style="margin-bottom:8px">어느 작가의 소개로 오시나요? 여러 명 골라도 됩니다.</p>
+      <div class="chips" id="f-host">
+        <button type="button" class="chip">김하원</button><button type="button" class="chip">황수아</button><button type="button" class="chip">이승주</button><button type="button" class="chip">이예담</button><button type="button" class="chip">박소윤</button><button type="button" class="chip">그 외</button>
       </div>
       <label>GUESTS</label>
       <div class="step"><button type="button" onclick="cnt(-1)" aria-label="빼기">−</button><output id="f-cnt">1</output><button type="button" onclick="cnt(1)" aria-label="더하기">+</button></div>
       <label>MESSAGE</label>
       <textarea id="f-msg" placeholder="작가들에게 한마디 (선택)"></textarea>
       <div class="err" id="err"></div>
-      <button class="submit" type="submit">SEND RSVP <svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#D7FF3C" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></button>
+      <button class="submit" type="submit">SEND RSVP <svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></button>
     </form>
     <div class="done" id="done">
       <h2 class="fill">THANK<br>YOU</h2>
@@ -272,7 +319,7 @@ textarea{resize:none;height:84px}
       <label>CAPTION</label>
       <input id="mo-cap" placeholder="한 줄 남기기 (선택)" maxlength="80">
       <div class="err" id="mo-err"></div>
-      <button class="submit" id="mo-send" type="button">SEND <svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#D7FF3C" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></button>
+      <button class="submit" id="mo-send" type="button">SEND <svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></button>
       <p class="note">올린 사진은 승인 후 공개되며, 작품 사진은 전시 기록으로 쓰일 수 있어요.</p>
     </div>
     <div class="mo-grid" id="mo-grid"></div>
@@ -300,8 +347,18 @@ textarea{resize:none;height:84px}
       <a href="https://map.kakao.com/?q=UM%EA%B0%A4%EB%9F%AC%EB%A6%AC" target="_blank" rel="noopener">카카오맵 ↗</a>
     </div>
     <div class="sec">
+      <h2>PARKING · 주차</h2>
+      <p class="gnote">갤러리 건물에는 주차가 어렵습니다. 가까운 주차장 두 곳을 이용해 주세요.</p>
+      <a class="prow" href="https://naver.me/FqWQtD8w" target="_blank" rel="noopener"><span><b>강남힐링센터(신사) 지하주차장</b><small>유료</small></span><i>지도 ↗</i></a>
+      <a class="prow" href="https://naver.me/xIeXEiiI" target="_blank" rel="noopener"><span><b>신구초교 공영주차장</b><small>공영</small></span><i>지도 ↗</i></a>
+    </div>
+    <div class="sec">
+      <h2>WALK · 도보</h2>
+      <div class="walk"><b>7<small>분</small></b><p>이오에스 미래 리더스에서<br>걸어서 7분 거리입니다.</p></div>
+    </div>
+    <div class="sec">
       <h2>TIP</h2>
-      <p>건물 3층입니다. 주차가 어려울 수 있어 대중교통을 권장합니다.</p>
+      <p>전시장은 건물 3층입니다. 주차 공간이 넉넉하지 않아 대중교통을 권장합니다.</p>
     </div>
   </main>
 </div>
@@ -310,41 +367,58 @@ textarea{resize:none;height:84px}
 
 <script>
 const ARTISTS=[
- {en:'Hawon Kim',ko:'김하원',alias:'MK',md:'회화 · 3D 프린팅 조형',
-  t:'MK의 OVERFLOW',
-  c:['우리는 자라면서 끊임없이 무엇이 될 것인지 질문을 받습니다. 마치 미래의 나는 하나의 정답으로 완성되어야 하는 것처럼요. 하지만 나는 정말 하나의 모습으로 설명될 수 있을까요?',
-     '그림 속 MK는 화가가 되기도 하고, 음악가가 되기도 합니다. 그런데 그 모든 모습의 중심에는 아무것도 걸치지 않은 MK가 있습니다. 어떤 이름과 역할을 입더라도 변하지 않는, 본래의 나입니다.',
-     '자신을 잃지 않으면서도 수많은 가능성으로 뻗어나가는 것, 이것이 MK의 OVERFLOW입니다. 그리고 그 수많은 미래의 어느 곳에서도 나는 나로 남아 있을 것입니다.'],
+ {en:'Hawon Kim',ig:'@mk_customade',igurl:'https://www.instagram.com/mk_customade/',ko:'김하원',alias:'MK',md:'회화 · 3D 프린팅 조형',
+  banner:'banner-hawon.jpg',photo:'photo-hawon.jpg',idc:'#324E80',
+  t:'아직 살아보지 못한 미래',
+  c:['우리는 자라면서 끊임없이 무엇이 될 것인지 질문을 받습니다. 어떤 직업을 가질지, 어떤 삶을 살아갈지, 어떤 사람이 되어야 할지. 마치 미래의 나는 하나의 정답으로 완성되어야 하는 것처럼 말입니다. 하지만 나는 정말 하나의 모습으로 설명될 수 있을까요?'],
+  worksTitle:'MK’s Overflow',worksInfo:'회화와 조형물이 함께 놓여 하나를 이루는 작품, 2026',
+  works:[
+   {title:'회화',img:'hawon-painting.jpg',info:'종이에 디지털 프린트, 150 × 150cm, 2026',text:['그림 속 MK는 화가가 되기도 하고, 음악가가 되기도 합니다. 때로는 경찰이 되기도 하고, 의사가 되기도 하죠. 그 밖의 수많은 직업들도 한 몸에 하나만 착 붙어 있지 않고 덕지덕지 붙어 있습니다. 마치 아직 살아보지 못한 수많은 미래를 떠올리게 합니다.']},
+   {title:'조형물',img:'hawon-sculpture.jpg',info:'3D 프린트, 10(W) × 15(D) × 20(H)cm, 2026',text:['그런데 그 모든 모습의 중심에는 어떤 역할도 맡지 않은 MK가 있습니다. 그것은 아직 아무것도 이루지 못한 모습이 아닙니다. 어떤 이름과 역할을 입더라도 변하지 않는 본래의 나입니다.']}],
+  after:['이 두 작품을 함께 보면, 나는 하나의 모습으로 다 담을 수 없는 존재라는 것을 알 수 있습니다. 어떤 직업도, 어떤 선택도, 어떤 미래도 나의 전부를 설명할 수 없습니다. 그래서 MK는 한 가지 모습에 머무르지 않습니다. 자신을 잃지 않으면서도 수많은 가능성으로 뻗어 나갑니다. 나라는 존재가 하나의 정해진 미래라는 경계를 넘어, 아직 알 수 없는 수많은 모습으로 흘러넘치는 것. 이것이 나, 곧 MK의 OVERFLOW입니다.',
+   '누구나 마음속에 불안 하나쯤은 안고 살아갑니다. 아직 오지 않은 미래가 두렵고, 정해진 답을 찾지 못한 지금이 조급하게 느껴지기도 합니다. 하지만 불확실하다는 건 아직 정해지지 않았다는 뜻이고, 정해지지 않았다는 건 무엇이든 될 수 있다는 뜻입니다. 그러니 이 작품을 보는 당신도 하나의 가능성 안에 스스로를 가두지 않았으면 합니다.'],
   b:['캐릭터 MK 창작 · 저작권 등록','MK Keyring Project 1, 2','NFT Art Club Exhibition 〈Be: Hope〉','K-illustration Fair in Seoul 2026 참여','리수갤러리 전시 참여']},
- {en:'Sua Hwang',ko:'황수아',alias:'$u',md:'패션 · 콜라주 · 매거진 · 디지털 룩북',
-  t:'',
-  c:['드레스 디자인과 제작, 매거진 편집과 콜라주, 웹 룩북까지 — 옷과 종이와 화면을 오가며 자신의 아카이브를 쌓아 온 작업을 선보입니다.'],
-  b:['드레스숍 근무 · 드레스 디자인 및 제작 (2020–현재)','학생 매거진 ARCHIVE MAG 창간 · 편집장','개인 매거진 $u Vol.1 기획·촬영·편집·디자인','패션 브랜드 프로젝트 NOBODY’S HEIR 기획 및 디자인'],note:true},
- {en:'Seungju Lee',ko:'이승주',alias:'Adele',md:'회화 · 설치 · 3D',
-  t:'화학, 그리고 그 속에서의 상실',
-  c:['“그래서 본질이 뭔가요?” 저는 매일 이 질문을 스스로에게 묻습니다. 학교에서 배운 지식을 이미지로 바꿔 그림으로 기록하는 버릇이 있고, 예술과 상관없어 보이는 과학이 사실은 동전의 앞뒷면처럼 이어져 있다고 믿습니다.',
-     '물질이 다른 물질로 변하는 현상을 연구하는 화학을, 저는 내면을 탐구하는 과목으로 읽었습니다. 그래서 “Life is Chemistry”, 인생은 화학이라는 저만의 철학이 생겼습니다.',
-     '살아가며 잃어버리는 시간, 물건, 소중한 인연 또한 모두 화학, 곧 인생의 일부이니 너무 슬퍼하지 않아도 된다는 위로로 이야기를 맺고자 했습니다.'],
+ {en:'Sua Hwang',ig:'@suahwang',igurl:'https://www.instagram.com/suahwang/',ko:'황수아',alias:'$U',md:'패션 디자인 · 매거진 · 콜라주 · 브랜드 크리에이티브',
+  t:'아름다움의 형태는 하나가 아니기에',
+  c:["저는 아름답다고 느끼는 것을 그냥 지나치는 일이 어렵습니다. 마음에 드는 이미지는 저장하고, 잡지의 페이지는 오려 붙이고, 머릿속에 떠오르는 옷은 종이 위에 그립니다. 그렇게 시작된 작은 행동들은 어느새 제 방을 채우고, 한 벌의 드레스가 되고, 한 권의 매거진이 되었습니다.", "어릴 때부터 드레스를 디자인하며 제가 상상하는 아름다움을 실제로 구현하는 일에 매력을 느꼈습니다. 하지만 시간이 지날수록 아름다움에 대한 저의 관심은 옷이라는 하나의 형태에 머무르지 않았습니다. 이미지와 글, 색과 음악, 그리고 그것들을 담아내는 공간까지 자연스럽게 확장되었습니다.", "저에게 OVERFLOW는 좋아하는 마음이 하나의 형태에 다 담기지 못하고 다른 형태로 흘러넘치는 과정입니다. 이번 전시는 그렇게 오랜 시간 쌓이고 넘쳐 온 저의 관심과 상상력이 각기 다른 모습으로 존재하는 공간입니다.", "제가 만들어 온 것들을 통해, 제가 바라보는 세상을 함께 들여다볼 수 있기를 바랍니다."],
+  banner:'banner-sua.jpg',bpos:'left center',idc:'#FCBAD5',photo:'photo-sua.jpg',
+  works:[{"title": "Paper Couture", "img": "sua-paper.jpg", "info": "하드보드지 위 스케치 콜라주, 108 × 78cm, 2022–2026", "text": ["드레스숍에서 일하며 직접 디자인하고 실제 드레스로 제작한 작품들의 스케치를 모은 콜라주입니다.", "스케치들을 하드보드지 위에 배치하여 각 드레스의 실루엣과 디테일을 한눈에 살펴볼 수 있도록 구성했습니다. 완성된 드레스뿐만 아니라 그 시작점이 되는 아이디어와 디자인 과정도 함께 보여주고자 했습니다."]}, {"title": "Garden After Rain", "img": "sua-garden.jpg", "info": "드레스 및 모자, 섬유 및 혼합재료, 약 170~180 × 140~160cm, 2023", "text": ["<b>I. Before the Rain — 비가 내리기 전</b>자유롭게 자라나는 정원을 통해 소녀 시절의 여리고 순수한 아름다움을 표현했습니다. 은은한 회보라색 플로럴 패턴의 원단 위에 레이스와 비즈, 입체적인 꽃 장식을 겹겹이 더하여 가까이 들여다볼수록 새로운 꽃들을 발견할 수 있도록 구성했습니다.", "꽃들은 네크라인을 감싸고 허리선을 따라 이어지며, 풍성한 스커트 전체로 퍼져 나갑니다. 드레스 밑단에는 여러 송이의 꽃과 위로 뻗어가는 줄기를 배치하여 자연스럽게 자라나는 정원의 모습을 표현했습니다. 드레스와 함께 제작한 모자에는 부드러운 곡선의 챙을 따라 커다란 꽃들을 배치하여 얼굴을 감싸도록 디자인했습니다.", "이 모습을 담은 사진에서는 밝은 화이트톤의 조명과 꽃으로 장식된 모자를 통해 세상을 향해 자신을 열어가는 소녀의 섬세한 아름다움을 표현하고자 했습니다.", "<b>II. After the Rain — 비가 내린 후</b>비는 저를 성장하게 하는 삶의 경험을 의미합니다. 비가 내린 후의 정원처럼, 이 드레스는 한 소녀가 더욱 깊이 있는 내면과 단단함을 지닌 여성으로 성장하는 과정을 담고 있습니다.", "드레스 뒷면을 따라 흘러내리는 커다란 꽃들은 다양한 상황을 마주하며 제가 배우고 성장한 경험들을 상징합니다. 분홍색, 보라색, 올리브색의 꽃들을 모아 이러한 배움이 지금의 저를 형성하고, 앞으로의 저를 지탱하는 내면의 자양분이 되어가는 모습을 표현했습니다.", "그 아래로는 작은 꽃과 잎사귀, 비즈로 장식된 줄기들이 반투명한 겉감을 따라 드레스 밑단까지 이어지며, 곳곳에 배치된 나비들은 정원에 생동감을 더합니다.", "이 모습을 담은 사진에서는 따뜻한 조명과 모자를 벗은 연출을 통해 경험과 성장에서 비롯되는 자신감과 성숙한 아름다움을 드러내고자 했습니다.", "<b>Materials & Techniques — 재료 및 제작 기법</b>내부에 열 겹의 망사 원단을 사용하고, 그 위에 자수 망사 원단을 덧입혔습니다. 자수 원단의 꽃무늬를 하나씩 오려낸 뒤 자수 스티치로 고정했습니다.", "조화는 꽃잎 단위로 분리한 후 꽃봉오리와 활짝 핀 꽃의 형태로 재구성했으며, 직접 오려 만든 원단 꽃과 함께 손바느질로 부착했습니다. 허리 부분에는 더욱 짙은 색을 더하기 위해 염색 작업을 진행했으며, 드레스 곳곳에 스와로브스키 비즈를 하나씩 손바느질로 달았습니다.", "모자 또한 직접 제작하였으며, 드레스와 조화를 이루도록 입체적인 꽃 장식으로 완성했습니다."]}, {"title": "A Pearl in the Tide", "img": "sua-pearl.jpg", "info": "미카도 원단 및 와이어로 제작한 드레스, 약 120(W) × 150(D) × 190(H)cm, 2025", "text": ["진주가 오랜 시간에 걸쳐 자신을 보호하는 층을 쌓아 올리고, 그 축적이 아름다운 광택으로 나타나는 과정에 매력을 느꼈습니다.", "아이보리색 원단의 은은한 광택과 몸의 곡선을 따라 흐르는 매끄러운 실루엣을 통해 완성된 진주의 표면을 표현했습니다. 드레스 하단에서는 원단이 여러 겹의 곡선으로 펼쳐지며, 마치 진주 안에 담겨 있던 아름다움이 밖으로 흘러넘치는 듯한 모습을 연출했습니다.", "밑단에 삽입한 와이어는 유려하게 펼쳐지는 원단의 형태를 유지하며, 각각의 곡선에 빛이 다르게 닿도록 합니다.", "이 드레스를 통해 진주의 고요하고 매끄러운 표면 아래에 축적된 시간과 겹겹의 층을 드러내고자 했습니다.", "<b>Materials & Techniques — 재료 및 제작 기법</b>아이보리색 미카도 원단을 사용하여 몸의 곡선을 따라 이어지는 머메이드 실루엣과 여러 겹으로 흘러내리는 트레인을 제작했습니다.", "겹겹이 펼쳐지는 밑단의 가장자리에 와이어를 삽입하여 입체적이고 조형적인 곡선이 유지되도록 제작했습니다."]}, {"title": "ARCHIVE MAG", "img": "sua-archive.jpg", "info": "인쇄 및 제본, 29.7 × 21cm, 2026", "text": ["직접 창간하고 편집장을 맡아 기획, 편집, 지면 디자인을 진행한 EOS 학생 매거진입니다.", "학생들과 함께 제작한 다양한 콘텐츠를 하나의 호로 엮어, 각자의 시선과 취향, 개성을 담았습니다. 서로 다른 관심사와 이야기가 하나의 매거진 안에서 공존할 수 있도록 구성했습니다.", "인쇄 및 제본한 매거진을 전시용 스툴 위에 비치하여 관람객이 자유롭게 페이지를 넘겨볼 수 있도록 했습니다."]}, {"title": "$U’s Vol.1", "img": "sua-vol1.jpg", "info": "인쇄 및 제본, 29.7 × 21cm, 2026", "text": ["기획부터 편집, 디자인까지 직접 진행하며 저의 개인적인 취향과 관심을 담은 매거진입니다.", "제가 좋아하는 패션과 이미지, 색감, 다양한 시각적 요소들을 수집하고 재구성하여 저만의 시각을 한 권의 매거진에 담았습니다. 단순히 아름다운 이미지를 모으는 것을 넘어, 제가 무엇에 매력을 느끼고 어떤 시선으로 세상을 바라보는지를 기록하고자 했습니다.", "인쇄 및 제본한 매거진을 전시용 스툴 위에 비치하며, 매거진의 페이지들을 활용한 콜라주 설치 작품도 함께 전시합니다."]}, {"title": "$U’s Vol.1 Scrap I · II · III", "img": "sua-scrap.jpg", "info": "하드보드지 위 인쇄물 콜라주, 각 108 × 78cm, 2026", "text": ["실제 제 방문에 잡지 스크랩을 붙여둔 모습에서 착안한 설치 작품입니다. 방문 형태의 하드보드지에 $U’s Vol.1의 페이지들을 콜라주하여, 개인적인 취향과 관심이 쌓인 공간을 전시장에 재현했습니다."]}, {"title": "NOBODY’S HEIR", "info": "독립 패션 브랜드 프로젝트, 제품 디자인 및 매거진, 혼합매체, 2026", "text": ["NOBODY’S HEIR는 저의 개인적인 취향과 미적 감각을 바탕으로 직접 기획하고 만든 독립 패션 브랜드입니다. 의류와 액세서리 디자인부터 로고, 브랜드 아이덴티티, 비주얼 이미지, 매거진까지 하나의 브랜드를 구성하는 다양한 요소들을 작업했습니다.", "‘CHAOS ON THE INSIDE’라는 메시지를 중심으로 외적으로 드러나는 모습과 그 안에 존재하는 복잡하고 다양한 내면의 세계를 표현하고자 했습니다.", "오랜 시간 드레스를 디자인하며 쌓아 온 경험과 이미지에 대한 관심, 매거진을 통해 발전시켜 온 시각적 표현 방식을 하나의 브랜드 안에 담았습니다."]}],
+  b:['드레스숍 근무 · 드레스 디자인 및 제작 (2020–현재)','학생 매거진 ARCHIVE MAG 창간 · 편집장','개인 매거진 $U’s Vol.1 기획·촬영·편집·디자인','패션 브랜드 프로젝트 NOBODY’S HEIR 기획 및 디자인']},
+ {en:'Seungju Lee',ig:'@asl.chalkak',igurl:'https://vsco.co/ad3lelee/gallery',igtype:'vsco',ko:'이승주',alias:'Adele',md:'회화 · 설치 · 3D',
+  t:'그래서 본질이 뭔가요?',
+  c:['저는 아침에 눈을 뜬 순간 부터 학교 생활, 운동, 인간관계, 등에서 항상 이 질문을 스스로에게 묻습니다. 머리로 이해하기 어려워 가슴으로 느끼고 결국 저는 내면을 탐색하는 일에 흥미를 느낀다는 점을 발견했습니다.',
+     '또한 저에게는 학교에서 배운 지식을 이미지로 바꿔 그림으로 기록하는 버릇이 있습니다. 화학시간에 관찰하고, 실험하고, 기록하며 느낀 결과, 예술과 상관없어 보이는 과학이 사실은 동전의 앞뒷면처럼 이어져 있다고 믿게 되었습니다.',
+     '화학은 물질이 다른 물질로 변화하는 현상을 연구하고 고유한 물리적, 화학적 특성을 파악하는 학문입니다. 저의 언어로 해석해, 내면을 탐구하는 과목이라는 점이 마음에 들었습니다. 그래서 “Life is Chemistry”, 인생은 화학이라는 저만의 철학이 생겼습니다.',
+     '인생이라는 긴 “여행”을 살아가며 잃어버리는 우리의 시간, 물건, 소중한 인연들이 화학, 즉 인생의 일부이니 너무 슬퍼하지 않아도 된다는 위로로 이야기를 맺고자 했습니다.',
+     '소중한 시간 내주시어 화학과 인생의 이야기를 찾아주셔서 감사합니다.'],
+  banner:'banner-seungju.jpg',photo:'photo-seungju.jpg',idc:'#AFCBE3',
+  works:[{"title": "Grandfather", "img": "seungju-grandfather.jpg", "info": "Acrylic, Conté & Coffee grounds on Paper, 30 × 60 inches, 2025", "text": ["할아버지와 제주도의 한 숲길을 걸을 때, 할아버지가 맨발로 땅을 걸으셨던 순간을 그린 것이다. 지금은 돌아가셨지만, 투병으로 쇠약해지셨을 때, 할아버지를 응원하기 위해 그린 할아버지 그림이다. 이 땅을 기억하시려는 듯이 맨발로 한걸음 한걸음 걸으셨던 할아버지는 내게 그 땅보다 더 단단하고 숲길보다 더 편안한 분이었다. 이 드로잉에서 나는 숲의 나무나 풀보다는 흙의 느낌을 최대한 살리기 위해서 아크릴 물감에 커피 찌거기를 섞어서 그렸다. 할아버지는 최대한 사실적으로 그렸고, 내가 그때 보았던 할아버지의 인상을 그림 그리는 과정 내내 각인시키고자 내가 기억하는 것들을 더 강조하며 그렸다. 때론 이런 선택적 묘사가 사진보다 더 강하게 그 순간을 기억하게 한다. 내게 소중한 것들은 자꾸 내 곁을 달아나간다. 할아버지도 그렇게 가셨다. 하지만 이 그림과 그 소중한 순간의 기억은 남아있다."]}, {"title": "H2O", "img": "seungju-h2o.jpg", "info": "Installation, 2026", "text": ["나의 화학시간의 공부의 경험이 미술작품으로 발전되고 연결된 첫 작품이다. 분자 구조들은 마치 모빌처럼 공중에 매달리고, 벽에 적힌 화학식의 계산은 드로잉의 요소가 된다. 이 세상을 구성하는 기본 물질인 물은 영상으로 비디오설치가 되어있고, 불은 타서 없어진 탄소이미지로 그려 넣었다. 자연을 대표하기 위한 이미지로는 풀을 그려넣었다. 마지막으로, 사람얼굴을 커다랗게 그려넣어서 인간도 이 우주의 한 부분이고, 쪼개면 화학구조의 하나로 다 똑같아짐을 설치미술로 표현했다."]}, {"title": "Self Portrait", "img": "seungju-selfportrait.jpg", "info": "Oil & Acrylic on Canvas, 30 × 60 inches, 2026", "text": ["피부와 머리카락 등으로 이루어진 나의 얼굴이 점점 단순한 구조로 쪼개지기 시작한다. 그것은 반추상같은 얼굴로 변하더니 분자화학구조로 바뀌고 있다. 내 얼굴을 그린 그림의 크기도 점점 작아져서 마지막엔 원자 하나를 그릴 수 있는 사이즈의 작은 크기로 내 자화상은 변하고 있다. 서로 상관없는 듯한 영역인 과학과 예술은 사실은 하나로 연결되어 있다. 세상의 원리를 이성적으로 분석하느냐, 감성적, 철학적으로 바라보느냐의 차이만 있을 뿐이다."]}, {"title": "Transit", "img": "seungju-transit.jpg", "info": "Oil on Wood Board, Craft Wire, 27 × 36.8 × 14 inches, 2026", "text": ["예술과 상관없어 보이는 과학이 사실은 동전의 앞 뒤 면처럼 하나로 연결되어 있다고 믿는다. 분자, 원자의 화학적 구조로 이뤄진 온 세상이 내게는 시각적이고 감성적인 그리고 철학적인 대상으로 각각 다르게 인식되어지기 때문이다.", "화학구조는 마치, 놀이터의 아이들 놀이기구처럼 보이기도 한다. 재미있고 신나는 놀이기구의 화학구조는 결국 거대한 설산같은 큰 자연물을 만든다. 그래서 이 작품에서 나는 거대한 산을 그리고, 그 앞에는 놀이기구인지 화학구조인지 모를 설치물을 놓음으로써 상관없어 보이는 것의 상관있음을 이야기하고자 했다."]}, {"title": "Atomic Library", "img": "seungju-atomic.jpg", "info": "Digital 3D model rendered in Blender, 15 × 27 inches, 2026", "text": ["‘원자 도서관(Atomic Library)’은 모든 삶이 경험과 성장을 통해 형성된 하나의 핵심을 중심으로 이루어진다는 생각에서 비롯되었다. 이 작품은 지식이 중심에서 바깥쪽으로 원형을 그리며 확장해 나가는 모습을 보여주는데, 이는 마치 원자 구름 속 전자들의 움직임을 연상시킨다. 인간이 성장해 나가는 과정과 마찬가지로, 처음에는 도서관의 잎사귀 부분과 2층을 만들고, 이후 단계적으로 구조물과 서가, 그리고 책들을 덧붙여 나갔다. 작품의 핵심 개념을 강조하기 위해 배경은 구름과 꿈결 같은 분위기로 연출되었으며, 자세히 들여다보면 이곳이 바로 원자 껍질 내부라는 사실을 발견할 수 있다."]}, {"title": "Life is Chemistry", "img": "seungju-chemistry.jpg", "info": "Oil & Acrylic on Canvas, 16.14 × 41.73 inches, 2026", "text": ["화학구조는 마치, 재미있는 아이들의 놀이기구처럼 보인다. 특히 정글짐을 보면, 얽혀있는 각각의 것들이 하나의 거대한 구조로 되는 것이 화학 구조와 너무 흡사하다는 생각이 든다. 이 그림에서 나는 왼쪽에는 화학구조를 거대하게 확대시켜 그려놓고, 공간의 깊이감도 넣어서, 공간성이 함께 느껴지도록 표현했다. 오른쪽에는 이 공간 저 공간을 옮겨다니며 올라가는 놀이기구인 정글짐을 그렸는데, 결국, 화학구조가 자연스럽게 정글짐으로 연결되게 해서 우리 눈 앞의 모든 자연물, 인공물들이 화학과 연결되어 있음을 말하고 있다."]}, {"title": "Run Away", "img": "seungju-runaway.jpg", "info": "Acrylic Painting on Paper, A4 × 7, 2026", "text": ["이상하다. 내게서 소중한 것들은 자꾸 내곁에서 사라진다. 아니, 내게서 도망간다. 그것들은 모두 도망가는 발들이다. 작년 한 해는 특히 혼란스러웠다. 할아버지를 비롯, 엄마가 주신 소중한 목걸이, 자신감 등이 갑자기 다 사라졌기 때문이다. 그 혼란스러움과 슬픔은 이 드로잉 연작을 하게했다. 끊임없이 내게서 달아나는 발들, 그 발들은 발자국의 흔적도 안남기게 바다로 향한다. (마지막 발의 푸른 배경색은 바다를 뜻한다.) 내게서 완벽하게 사라지기 위해서...?"]}, {"title": "Tennis 1", "img": "seungju-tennis.jpg", "info": "Acrylic Painting and line tape on Paper, 22 × 22 inches, 2025", "text": ["이 작품은 다음 순서에 나오는 ‘테니스’를 그리면서 네트를 그리는 과정 중에 영감을 받아 탄생한 작업이다. 네트의 수직 수평선의 교차는 단순하면서도 경쾌한 에너지를 만든다고 느꼈는데, 순수하게 수직과 수평의 선만 이용해서 경쾌한 아름다움을 표현하고 싶은 충동이 이 작품을 하도록 이끌었다.", "여기서 선들은 테니스 네트와 달리, 이어지다가 끊어지기도 하고 사선으로도 가는 등 변화를 계속 만들고 있다. 이 변화는 단순한 선들의 구조들을 리듬감있게 만들고 지루하지 않은 예술적 감성을 이뤄낸다. 또한, 선들의 딱딱한 교차들만 있을 때, 그림이 너무 차가워보일 수 있는 점을 보완하기 위해서 바탕에 감성적인 색채를 번지듯이 발라서 선들이 딱딱하게 도드라지지 않고 배경의 색과 함께 부드럽게 어울리며 노래를 하게 하고 싶었다."]}],
   b:['학교 매거진 Vailima 작가 및 편집 참여','Sotheby’s Institute of Art 예술경영 여름캠프 이수','Julee 온라인 갤러리 창업','후암아트센터 금상 · 은상 · 입선','청소년 미술 창작·전시 프로젝트 〈아트 미(美)래야〉 12기 수료 및 단체 기획전 참여']},
- {en:'Yedam Lee',ko:'이예담',alias:'',md:'사진',
-  t:'',
-  c:['〈Overflow〉 연작 사진을 선보입니다.'],
-  b:[],note:true},
- {en:'Soyun Park',ko:'박소윤',alias:'Yun',md:'패션 · 웨어러블 아트 · 조형 · 드로잉',
+ {en:'Yedam Lee',ig:'@3madey21',igurl:'https://www.instagram.com/3madey21/',ko:'이예담',alias:'',md:'사진',
+  banner:'banner-yedam.jpg',photo:'photo-yedam.jpg',idc:'#FFE08A',
+  t:'프레임을 넘어 이어지는 풍경',c:['자연과 도시의 경계, 끝없이 이어질 것 같은 공간 앞에서 느낀 감정을 한 조각씩 사진으로 기록합니다.'],
+  works:[{"title": "Overflow", "img": "yedam-overflow.jpg", "info": "Archival pigment print, 사진 9점, 2026<br>50.8 × 76.2cm · 50.8 × 50.8cm<br>18.6 × 27.9cm (4점)<br>27.9 × 41.9cm (2점) · 27.9 × 34.9cm", "text": ["카메라는 내가 보는 것을 프레임 안에 정지시켜 담아내는 그릇이다. 사람들은 프레임을 통해 넣을 것과 뺄 것을 가려, 자신이 보는 광경을 재단한다. 하지만 나는 사진을 찍고 공부할수록 이 세상을 내 프레임 안에 가두기가 너무 버겁다는 것을 느낀다. 자연과 도시는 재단할 엄두조차 나지 않을 만큼 경이롭고, 사람의 아름다움은 찰나에 정지시켜 담기에는 너무 벅차다. 카메라라는 그릇에 담기에 세상은 그저 넘쳐흐른다.", "처음부터 내 것이 아니었던 세상의 존재들 앞에서 나는 그 일부를 프레임 안에 기록할 수 있을 뿐이고, 그때 차오르는 감정은 충만함의 overflow다."]}],
+  b:['2026. Overflow Exhibition 참여 예정']},
+ {en:'Soyun Park',ig:'@inuyu.ni',igurl:'https://www.instagram.com/inuyu.ni/',ko:'박소윤',alias:'Yun',md:'패션 · 웨어러블 아트 · 조형 · 드로잉',
+  banner:'banner-soyun.jpg',photo:'photo-soyun.jpg',idc:'#887262',
   t:'낯선 조합으로 표현한 나의 취향',
-  c:['특이하고 기괴한 형태나 서로 다른 질감이 한곳에 모였을 때 생기는 낯선 분위기를 좋아합니다. 익숙한 물건도 무엇과 함께 놓느냐에 따라 전혀 다른 느낌을 줄 수 있다는 점이 재미있었습니다.',
-     '이번 전시에서는 평소 좋아하는 것들을 모으고, 쉽게 함께 떠올리기 어려운 요소들을 제 방식으로 조합했습니다. 빅토리아 시대 복식과 밀리터리 제복, 몽골 전통 의복과 미래적인 실루엣처럼 서로 다른 것들을 한 몸에 입혔습니다.',
-     '한 공간에 이 작품들을 함께 놓았을 때, 제가 어떤 질감과 형태에 끌리는지, 그 취향이 작업마다 어떻게 다르게 드러나는지 보여주고 싶었습니다.'],
-  b:['Francesca Cottone 패션 제작 인턴 · 촬영 보조','SWIMTEXTECH 패션 제작 인턴','EMA Italian Fashion Week 패션쇼·전시 운영 보조 및 한영 통역','Barbara Rizzi Milano 현대백화점 압구정 팝업 런웨이쇼 운영 보조']}
+  c:["저는 특이하고 기괴한 형태나 서로 다른 질감이 한곳에 모였을 때 생기는 낯선 분위기를 좋아합니다. 익숙한 물건도 무엇과 함께 놓느냐에 따라 전혀 다른 느낌을 줄 수 있다는 점이 재미있었습니다. 이번 전시에서는 제가 평소에 좋아하는 것들을 모으고, 쉽게 함께 떠올리기 어려운 요소들을 제 방식으로 조합해 보았습니다.", "소묘에서는 제가 좋아하는 소재들을 의자 위에 모아 직접 촬영한 뒤, 사진 속에서 서로 다른 질감이 겹쳐 보이는 모습을 관찰해 그렸습니다. 해파리 조형물에서는 와이어를 여러 방향으로 뻗게 해 정해진 모양 없이 움직이는 듯한 자유로움을 표현했습니다. 타락한 천사의 날개를 모티프로 한 웨어러블 아트인 가방에서는 여러 조각을 서로 뒤엉키도록 배치하고 데미지 디테일을 넣어 날개의 형태에 어둡고 거친 느낌을 더했습니다.", "패션 작업에서도 서로 다른 요소를 결합하는 방식을 이어갔습니다. P1에서는 빅토리아 시대 복식의 장식과 볼륨을 밀리터리 제복의 구조적인 형태와 섞었고, 두 가지 룩 중 하나를 실제 의상으로 제작했습니다. P2에서는 몽골 전통 의복에서 옷을 몸에 두르고 겹쳐 입는 방식에 주목하고, 이를 미래적인 실루엣에 적용했습니다.", "한 공간에 이 작품들을 함께 놓았을 때, 제가 어떤 질감과 형태에 끌리는지, 그리고 그 취향이 작업마다 어떻게 다르게 드러나는지 보여주고 싶었습니다."],
+  works:[{"title": "The Grotesque", "img": "soyun-grotesque.jpg", "info": "와이어, 클레이, 목재, 40 × 20cm, 2026", "text": ["백일몽 (Daydream) 속에서는 하나의 이미지가 전혀 다른 모습으로 바뀌어도 자연스럽습니다. 《The Grotesque》는 그렇게 상상 속에서 어떤 꿈이든 꾸고, 그 꿈에 원하는 형태를 줄 수 있는 개인의 자유를 표현한 조형 작품이며, 물속에서 몸을 오므렸다 펴고 촉수를 여러 방향으로 흘려보내는 해파리의 움직임에서 영감을 받았습니다. 그 움직임을 담기 위해 구부리거나 비틀 때마다 새로운 형태를 만들 수 있는 와이어를 주재료로 사용했고, 위쪽에는 와이어를 촘촘하게 엮으며 아래쪽에는 길이와 방향이 다른 가닥을 늘어뜨린 뒤 그 사이에 작은 조각들을 달았습니다. 한눈에는 해파리의 형태로 보이지만, 자세히 관찰하면 가닥마다 다른 방향으로 뻗어 있어, 하나의 생각에서 여러 이미지가 이어지는 백일몽의 흐름을 보여 주는 작품입니다."]}, {"title": "Layers of Taste", "img": "soyun-layers.jpg", "info": "도화지에 소묘, 54 × 39cm, 2026", "text": ["《Layers of Taste》는 집을 나서기 전 우리가 고르고 착용하는 옷과 패션 소품을 그린 정물 소묘 작품입니다. 옷과 소품을 의자 위에 직접 배치하고 사진을 찍은 뒤, 서로 겹치는 부분과 빛이 닿는 면을 관찰하며 전체 콘테를 사용하였으며 원단마다 가진 특성을 이해하고 싶어, 소재가 무게에 따라 어떻게 접히는지, 부드러운 표면과 매끈한 표면 위에서 빛이 어떻게 다르게 보이는지를 오랫동안 살폈습니다. 스머징으로 넓은 그림자를 부드럽게 연결하고, 빛을 받는 주름이나 섬유의 끝에는 하이라이트를 더해 흑백에서도 소재의 차이가 드러나도록 했고, 외출 준비라는 익숙한 순간에 주목하면서 매일 고르는 옷과 소품의 조합에 각자의 취향이 어떻게 드러나는지도 담은 작품입니다."]}, {"title": "Armored Grace", "img": "soyun-armored.jpg", "info": "브리스톨지에 일러스트, 30 × 42cm, 2026", "text": ["《Armored Grace》는 빅토리아 시대 복식의 우아한 실루엣과 군복의 기능적인 구조를 결합한 패션 컬렉션입니다. 몸에 맞는 코르셋형 보디스와 높은 칼라, 풍성한 소매에서 빅토리아 시대 복식의 특징을 가져왔고, 견장과 가로 스트랩, 플랩 포켓 등 군복에서 볼 수 있는 디테일을 더했습니다. 허리를 잡아 주는 구조를 중심으로 소매와 하의에 볼륨을 주어 몸에 붙는 부분과 몸에서 멀어지는 부분이 선명하게 보이도록 했으며, 카키와 올리브, 밝은 뉴트럴 톤을 사용해 서로 다른 시대에서 가져온 디테일이 한 컬렉션 안에서 자연스럽게 이어지도록 구성했습니다. 빅토리아 복식의 곡선과 군복의 실용적인 디테일을 오늘날에도 입을 수 있는 실루엣으로 풀어낸 작업입니다."]}, {"title": "Victorian War", "img": "soyun-victorian.jpg", "info": "데님, 폴리 등 다양한 원단, 172 × 35cm, 2026", "text": ["《Victorian War》는 《Armored Grace》의 Look 2를 실제 의상으로 제작한 작품입니다. 데님과 폴리에스터 등 두께와 질감이 다른 원단을 조합해, 일러스트에서 구상한 몸에 맞는 상의와 풍성한 하의의 비율을 입체적으로 구현했습니다. 상의에는 코르셋을 연상시키는 보디스와 높은 목선을 적용하고, 가슴을 가로지르는 세 개의 여밈 탭과 어깨의 견장 디테일로 군복의 인상을 더했습니다. 소매는 손목 쪽으로 넓어지도록 만들었으며, 등에는 세로로 주름이 잡힌 패널을 넣어 뒷모습에서도 상의의 구조가 드러나게 하며 하의에는 끝이 뾰족한 패널과 플리츠를 겹쳐 특이한 볼륨의 표현을 잡았습니다."]}, {"title": "Nomads 2099", "img": "soyun-nomads.jpg", "info": "브리스톨지에 일러스트, 21 × 178cm, 2026", "text": ["《Nomads 2099》는 몽골의 전통 의복인 델(deel)의 구조가 미래의 패션에서 어떻게 발전할 수 있을지 상상한 컬렉션입니다. 델의 앞판을 겹쳐 몸을 감싸고 한쪽으로 여미는 방식에 주목해, 비대칭 칼라와 사선 여밈, 서로 포개지는 패널을 여러 룩에 적용하며 앞판이 겹치는 방향은 상의의 목선에서 시작해 허리와 밑단까지 이어지게 디자인하여 각 룩의 전체적인 형태를 결정했습니다. 여기에 각진 밑단과 과장된 비율, 몸에서 입체적으로 돌출되는 레이어를 더해 2099년의 옷을 상상했습니다. 전통 복식의 여밈 방식과 디테일이 미래의 새로운 비율과 만나 어떤 실루엣을 만들 수 있는지 보여 주는 작업입니다."]}, {"title": "Wing Debris", "img": "soyun-wing.jpg", "info": "카드보드, 심지, 40 × 20cm, 2026", "text": ["《Wing Debris》는 흩어진 날개의 조각들이 몸을 중심으로 모여 새로운 형태를 이룬다는 상상에서 출발한 웨어러블 아트 작품입니다. 날개의 윤곽이 보이는 부분과 조각 사이로 빈 공간이 드러나는 부분을 함께 구성해, 보는 각도에 따라 하나의 날개처럼 이어지기도 하고 여러 파편으로 흩어져 보이기도 합니다. 몸에 착용했을 때 형태가 어느 방향으로 뻗고 어느 정도까지 몸에서 떨어져 보일지 직접 디자인한 뒤, 전체 실루엣을 지탱하는 중심 구조를 카드보드로 제작하였습니다. 위에 심지와 여러 종류의 원단을 활용해 단단한 구조 위에 부드러운 표면을 얹거나, 얇은 소재를 겹쳐 두께와 질감을 만드는 방식도 실험했으며, 조각의 가장자리와 그 사이의 빈 공간을 살리면서 착용한 사람의 몸과 움직임에 따라 날개의 형태가 다르게 읽히도록 제작하였습니다."]}, {"title": "Patchwork Impulse", "info": "액자 캔버스에 패브릭, 40 × 80cm, 2026", "text": ["《Patchwork Impulse》는 평소 패션 작업을 하면서 눈길이 갔던 원단과 디자인 요소들을 한 화면에 모은 작품입니다. 각각의 소재에서 마음에 들었던 질감이나 표면의 디테일을 살리면서, 다른 소재 옆에 놓았을 때 어떤 인상을 주는지 살펴보며 프레임에 담긴 캔버스 위에 배치하였습니다. 어떤 부분은 소재의 경계가 선명하게 보이도록 두고 다른 부분은 서로 겹치게 구성해 시선이 화면을 따라 움직이도록 합니다. 이렇게 나란히 놓인 소재들은 서로의 질감을 강조하고, 옷에 쓰였다면 작은 디테일로 지나쳤을 부분까지 가까이 들여다보게 하는 의도를 담고, 제목의 ‘Impulse’는 원단을 보는 순간 자연스럽게 이끌리는 감각을 뜻하며, 그 감각이 여러 소재를 고르고 조합하는 나만의 취향으로 이어지는 과정을 담았습니다."]}],
+  b:['Francesca Cottone 패션 제작 인턴 · 촬영 보조','SWIMTEXTECH 패션 제작 인턴','EMA Italian Fashion Week 패션쇼·전시 운영 보조 및 한영 통역','Barbara Rizzi Milano 갤러리아 청담 백화점 런웨이쇼 운영 보조']}
 ];
 const AR='<svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#26338C" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg>';
-document.getElementById('list').innerHTML=ARTISTS.map((a,i)=>`<button class="artist" onclick="openA(${i})"><span class="idx">0${i+1}</span><span><div class="nm">${a.en}</div><div class="ko">${a.ko}${a.alias?' · '+a.alias:''}</div><div class="md">${a.md}</div></span>${AR}</button>`).join('');
+document.getElementById('list').innerHTML=ARTISTS.map((a,i)=>`<button class="artist" onclick="openA(${i})"><span class="idx"${a.idc?` style="color:${a.idc}"`:''}>0${i+1}</span><span><div class="nm">${a.en}</div><div class="ko">${a.ko}${a.alias?' · '+a.alias:''}</div><div class="md">${a.md}</div></span>${AR}</button>`).join('');
 function openA(i){const a=ARTISTS[i];
-  document.getElementById('sheet').innerHTML=`<div class="top"><b>${a.en}</b></div><div class="in">
+  const top=a.banner?`<div class="top hasbanner" style="background-image:url(${a.banner})${a.bpos?';background-position:'+a.bpos:''}"><b>${a.en}</b></div>`:`<div class="top"><b>${a.en}</b></div>`;
+  const sq=w=>w.img?`<img class="ph-sq pic" src="${w.img}" alt="${w.title||w.label} 작품 사진">`:`<div class="ph-sq" role="img" aria-label="${w.title||w.label} 작품 사진 자리"><span>${w.label||w.title}</span><small>사진 준비 중</small></div>`;
+  const works=a.works?`<h4>WORKS</h4>${a.worksTitle?`<div class="ttl">${a.worksTitle}</div>${a.worksInfo?`<p class="winfo2">${a.worksInfo}</p>`:''}`:''}${a.works.map(w=>w.title?`<div class="work2"><div class="work">${sq(w)}<div class="wt"><b class="wtitle">${w.title}</b><p class="winfo">${w.info}</p></div></div>${w.text.map(t=>`<p class="wdesc">${t}</p>`).join('')}</div>`:`<div class="work">${sq(w)}<div class="wt"><b>${w.label}</b><p>${w.text}</p></div></div>`).join('')}`:'';
+  const after=a.after?a.after.map(p=>`<p style="margin-bottom:10px">${p}</p>`).join(''):'';
+  document.getElementById('sheet').innerHTML=`${top}<div class="in">
   <div class="sub">${a.ko}${a.alias?' · '+a.alias:''} — ${a.md}</div>
-  <h4>ARTIST NOTE</h4>${a.t?`<div class="ttl">${a.t}</div>`:''}${a.c.map(p=>`<p style="margin-bottom:10px">${p}</p>`).join('')}
+  ${(a.t||a.c.length||a.note)?'<h4>ARTIST NOTE</h4>':''}${a.t?`<div class="ttl">${a.t}</div>`:''}${a.c.map(p=>`<p style="margin-bottom:10px">${p}</p>`).join('')}
   ${a.note?'<p style="font-size:12px;color:#888">작가 노트는 준비 중입니다.</p>':''}
-  ${a.b.length?`<h4>CV</h4><ul>${a.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+  ${works}${after?`<div class="after">${after}</div>`:''}
+  ${(a.b.length||a.photo)?`<h4>${a.b.length?'CV':'ARTIST'}</h4><div class="cv"><div class="cvl">${a.photo==='placeholder'?`<div class="idphoto empty" role="img" aria-label="${a.ko} 작가 사진 자리"><span>작가 사진</span><small>준비 중</small></div>`:a.photo?`<img class="idphoto" src="${a.photo}" alt="${a.ko} 작가 사진">`:''}${a.ig?`<a class="ig" href="${a.igurl}" target="_blank" rel="noopener">${a.igtype==='vsco'?'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><em>VSCO</em>':'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>'}<span>${a.ig}</span></a>`:''}</div><ul>${a.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
   </div><button class="close" onclick="closeM()">닫기</button>`;
   document.getElementById('modal').classList.add('on');document.getElementById('sheet').scrollTop=0}
 function closeM(){document.getElementById('modal').classList.remove('on')}
@@ -354,28 +428,39 @@ function show(){const h=location.hash.slice(1);const id=PAGES.includes(h)?h:'hom
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
   document.getElementById('app').classList.toggle('view-sub',id!=='home');window.scrollTo(0,0);window.dispatchEvent(new CustomEvent('page',{detail:id}))}
 function go(h){location.hash=h;if(!h)show()}
+// 앱을 새로 열거나 새로고침하면 항상 첫 화면에서 시작 (관리자 주소 #admin 만 예외)
+if(location.hash&&location.hash!=='#admin'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
 window.addEventListener('hashchange',show);show();
 setTimeout(()=>document.getElementById('splash').classList.add('hide'),1400);
 
 let n=1,date='';
 function cnt(d){n=Math.max(1,Math.min(10,n+d));document.getElementById('f-cnt').textContent=n}
-document.getElementById('f-date').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
-  document.querySelectorAll('#f-date .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');date=c.dataset.v;document.getElementById('err').textContent=''});
+const DAYS=[{k:'금',d:'12월 4일(금)',t:'12.04 FRI',h:[14,15,16,17]},{k:'토',d:'12월 5일(토)',t:'12.05 SAT',h:[11,12,13,14]}];
+const rng=h=>`${h<12?'오전':'오후'} ${h>12?h-12:h}–${h+1>12?h-11:h+1}시`;
+function renderSlots(){document.getElementById('f-time').innerHTML=DAYS.map(D=>`<div class="dayhd"><b>${D.t}</b><span>${D.d.slice(4)} · ${rng(D.h[0]).split('–')[0]}시 – ${(x=>(x<12?'오전 ':'오후 ')+(x>12?x-12:x)+'시')(D.h[3]+1)}</span></div><div class="slots">${D.h.map(h=>`<label class="slot"><input type="checkbox" value="${D.k} ${h}:00"><span>${rng(h)}</span></label>`).join('')}</div>`).join('')}
+renderSlots();
+document.getElementById('f-host').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;c.classList.toggle('on');document.getElementById('err').textContent=''});
 document.getElementById('form').addEventListener('input',()=>document.getElementById('err').textContent='');
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
   const name=document.getElementById('f-name').value.trim(),ph=document.getElementById('f-phone').value.trim();
-  if(!name||!ph||!date){document.getElementById('err').textContent='이름, 연락처, 방문일을 입력해 주세요.';return}
+  const times=[...document.querySelectorAll('#f-time input:checked')].map(x=>x.value);
+  if(!name||!ph){document.getElementById('err').textContent='이름과 연락처를 입력해 주세요.';return}
+  if(!times.length){document.getElementById('err').textContent='오실 시간대를 하나 이상 체크해 주세요.';return}
+  const host=[...document.querySelectorAll('#f-host .chip.on')].map(x=>x.textContent);
+  if(!host.length){document.getElementById('err').textContent='어느 작가의 소개로 오시는지 골라 주세요.';return}
+  const fri=times.some(t=>t[0]==='금'),sat=times.some(t=>t[0]==='토');date=fri&&sat?'12월 4일(금) · 5일(토)':fri?'12월 4일(금)':'12월 5일(토)';
+  const when=DAYS.filter(D=>times.some(t=>t[0]===D.k)).map(D=>D.d+' '+times.filter(t=>t[0]===D.k).map(t=>rng(parseInt(t.slice(2)))).join(', ')).join(' / ');
   const btn=e.submitter||document.querySelector('#form .submit');btn.disabled=true;
-  const data={name,phone:ph,date,guests:n,msg:document.getElementById('f-msg').value.trim().slice(0,300)};
+  const data={name,phone:ph,date,times,host,guests:n,msg:document.getElementById('f-msg').value.trim().slice(0,300)};
   (window.OVF?window.OVF.saveRSVP(data):Promise.resolve('preview')).then(r=>{
-    document.getElementById('done-txt').textContent=`${name}님, ${date} ${n}명 방문으로 신청하셨어요. 전시장에서 만나요.`;
+    document.getElementById('done-txt').textContent=`${name}님, ${when} · ${n}명 방문으로 신청하셨어요. 전시장에서 만나요.`;
     document.getElementById('rsvp-note').textContent=r==='preview'?'미리보기 화면이라 응답은 저장되지 않았습니다.':'';
     document.getElementById('form').style.display='none';document.getElementById('done').classList.add('on')
   }).catch(err=>{console.error(err);document.getElementById('err').textContent='전송하지 못했어요. 잠시 후 다시 시도해 주세요.'}).finally(()=>btn.disabled=false)});
 function resetForm(){document.getElementById('form').reset();document.getElementById('form').style.display='';document.getElementById('done').classList.remove('on');
-  n=1;date='';document.getElementById('f-cnt').textContent=1;document.querySelectorAll('#f-date .chip').forEach(x=>x.classList.remove('on'))}
+  n=1;date='';renderSlots();document.getElementById('f-cnt').textContent=1;document.querySelectorAll('#f-host .chip').forEach(x=>x.classList.remove('on'))}
 function copyAddr(b){try{navigator.clipboard.writeText(document.getElementById('addr').textContent).then(()=>{b.textContent='복사됨 ✓'},()=>{b.textContent='길게 눌러 복사하세요'})}catch(e){b.textContent='길게 눌러 복사하세요'}}
-function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.toggle('one',LB.length<2);el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 </script>
 <div class="toast" id="toast"></div>
 <script type="module" src="app.js"></script>

@@ -26,12 +26,31 @@ async function guest() {
   return (await fb.signInAnonymously(fb.auth)).user;
 }
 
+/* ---------- RSVP 메일 알림 (FormSubmit) ----------
+   받는 사람을 바꾸려면 아래 두 주소만 고치면 됩니다.
+   주소를 바꾸면 첫 신청 때 그 주소로 '확인(Activate)' 메일이 한 번 옵니다. 눌러야 그다음부터 알림이 옵니다. */
+const NOTIFY_TO = 'joon.kim@educlesia.com';
+const NOTIFY_CC = 'creativemeriel@gmail.com';
+function notifyRSVP(d) {
+  const body = {
+    _subject: `[OVERFLOW RSVP] ${d.name} · ${d.date} · ${d.guests}명`,
+    _cc: NOTIFY_CC, _template: 'table', _captcha: 'false',
+    '이름': d.name, '연락처': d.phone, '날짜': d.date,
+    '시간대': (d.times || []).map(t => t.replace(':00', '시')).join(', '),
+    '소개 작가': (d.host || []).join(', '), '인원': d.guests + '명', '메시지': d.msg || '-',
+  };
+  fetch('https://formsubmit.co/ajax/' + NOTIFY_TO, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body),
+  }).catch(e => console.warn('메일 알림 실패(신청은 저장됨)', e));
+}
+
 /* ---------- RSVP ---------- */
 window.OVF = {
   async saveRSVP(d) {
     if (!fb) return 'preview';
     const u = await guest();
     await fb.addDoc(fb.collection(fb.db, 'rsvps'), { ...d, uid: u.uid, createdAt: fb.serverTimestamp() });
+    notifyRSVP(d); // 저장이 끝난 뒤 메일 알림(실패해도 신청은 이미 저장됨)
     return 'ok';
   },
 };
@@ -141,12 +160,18 @@ async function renderAdmin() {
     const rs = await fb.getDocs(fb.collection(fb.db, 'rsvps'));
     const rows = rs.docs.map(d => d.data()).sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
     const by = {}; let total = 0;
-    rows.forEach(r => { by[r.date] = (by[r.date] || 0) + (r.guests || 1); total += r.guests || 1; });
+    const byT = {}; const byH = {}; const lab = t => t.replace(':00', '시'); const tm = r => (r.times || []).map(lab).join(', ');
+    rows.forEach(r => { by[r.date] = (by[r.date] || 0) + (r.guests || 1); total += r.guests || 1;
+      (r.host || []).forEach(h => { byH[h] = (byH[h] || 0) + (r.guests || 1); });
+      (r.times || []).forEach(t => { const k = lab(t); byT[k] = (byT[k] || 0) + (r.guests || 1); }); });
+    const slotSum = Object.keys(byT).sort((a, b) => a[0].localeCompare(b[0]) || parseInt(a.slice(2)) - parseInt(b.slice(2)));
     $('adm-rsvp').innerHTML = `<div class="sum"><span>총 ${rows.length}건 · ${total}명</span>${Object.entries(by).map(([k, v]) => `<span>${esc(k)} ${v}명</span>`).join('')}</div>
+      ${slotSum.length ? `<div class="sum" style="margin-top:-4px"><span>시간대별</span>${slotSum.map(k => `<span>${esc(k)} ${byT[k]}명</span>`).join('')}</div>` : ''}
+      ${Object.keys(byH).length ? `<div class="sum" style="margin-top:-4px"><span>작가별</span>${Object.entries(byH).map(([k, v]) => `<span>${esc(k)} ${v}명</span>`).join('')}</div>` : ''}
       <button class="btn" id="adm-csv" style="margin-bottom:10px">명단 복사 (엑셀 붙여넣기용)</button>
-      <table class="rtable"><tr><th>이름</th><th>날짜</th><th>인원</th><th>연락처</th></tr>${rows.map(r => `<tr><td>${esc(r.name)}${r.msg ? `<br><span style="color:#888">${esc(r.msg)}</span>` : ''}</td><td>${esc(r.date)}</td><td>${r.guests}</td><td>${esc(r.phone)}</td></tr>`).join('')}</table>`;
+      <table class="rtable"><tr><th>이름</th><th>날짜</th><th>시간</th><th>소개</th><th>인원</th><th>연락처</th></tr>${rows.map(r => `<tr><td>${esc(r.name)}${r.msg ? `<br><span style="color:#888">${esc(r.msg)}</span>` : ''}</td><td>${esc(r.date)}</td><td>${esc(tm(r))}</td><td>${esc((r.host || []).join(', '))}</td><td>${r.guests}</td><td>${esc(r.phone)}</td></tr>`).join('')}</table>`;
     $('adm-csv').onclick = async () => {
-      const tsv = ['이름\t날짜\t인원\t연락처\t메시지', ...rows.map(r => [r.name, r.date, r.guests, r.phone, (r.msg || '').replace(/\s+/g, ' ')].join('\t'))].join('\n');
+      const tsv = ['이름\t날짜\t시간\t소개 작가\t인원\t연락처\t메시지', ...rows.map(r => [r.name, r.date, tm(r), (r.host || []).join(', '), r.guests, r.phone, (r.msg || '').replace(/\s+/g, ' ')].join('\t'))].join('\n');
       try { await navigator.clipboard.writeText(tsv); toast('복사했어요. 엑셀·시트에 붙여넣으세요.'); } catch { toast('복사하지 못했어요'); }
     };
   } catch (e) { console.error(e); $('adm-rsvp').innerHTML = '<p class="note">RSVP를 불러오지 못했어요.</p>'; }
