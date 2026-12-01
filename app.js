@@ -30,7 +30,7 @@ async function guest() {
    받는 사람을 바꾸려면 아래 두 주소만 고치면 됩니다.
    주소를 바꾸면 첫 신청 때 그 주소로 '확인(Activate)' 메일이 한 번 옵니다. 눌러야 그다음부터 알림이 옵니다. */
 const NOTIFY_TO = 'joon.kim@educlesia.com';
-const NOTIFY_CC = 'creativemeriel@gmail.com';
+const NOTIFY_CC = 'creativemeriel@gmail.com,hello@2mm.or.kr'; // 여러 명은 쉼표로 구분
 function notifyRSVP(d) {
   const body = {
     _subject: `[OVERFLOW RSVP] ${d.name} · ${d.date} · ${d.guests}명`,
