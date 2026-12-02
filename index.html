@@ -201,6 +201,14 @@ form label.slot:has(input:checked){border-color:var(--ultra);color:var(--ultra)}
 .walk b{font-family:Oswald;font-weight:600;font-size:54px;line-height:1;color:var(--ultra)}
 .walk b small{font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;margin-left:3px}
 .walk p{font-size:15px;line-height:1.6}
+.gvh{font-size:24px;line-height:1.4;font-weight:700;color:var(--ultra);margin:2px 0 12px}
+.gvlead{font-weight:700}
+.acct{background:var(--ultra);color:#fff;padding:22px}
+.acct small{display:block;font-size:11px;letter-spacing:.08em;opacity:.8;margin-top:14px}
+.acct small:first-child{margin-top:0}
+.acct b{display:block;font-size:18px;font-weight:700;margin-top:3px}
+.acct .copy{margin-top:18px}
+.gvthanks{margin-top:18px;font-weight:700;color:var(--ultra)}
 .tel{color:var(--ultra);font-weight:700;text-decoration:none;white-space:nowrap}
 .notice{list-style:none;padding:0;margin:0}
 .notice li{position:relative;padding:0 0 14px 18px;font-size:15px;line-height:1.75;color:#222}
@@ -231,6 +239,7 @@ form label.slot:has(input:checked){border-color:var(--ultra);color:var(--ultra)}
       <a href="#moments"><span>MOMENTS<small>관람객 사진</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
       <a href="#map"><span>MAP<small>오시는 길</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
       <a href="#rsvp"><span>RSVP<small>방문 신청</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
+      <a href="#giving"><span>GIVING<small>꽃과 화환 대신, 나눔</small></span><svg class="arrow" viewBox="0 0 44 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 12H42M31 1l11 11-11 11"/></svg></a>
     </nav>
     <div class="foot"><b>다섯 개의 넘쳐흐름, 하나의 물결</b><i>그림 · 옷 · 조형물 · 사진 — 5인 공동 전시</i></div>
   </main>
@@ -261,7 +270,8 @@ form label.slot:has(input:checked){border-color:var(--ultra);color:var(--ultra)}
     <div class="sec">
       <h2>NOTICE</h2>
       <ul class="notice">
-        <li><b>화환과 꽃은 받지 않습니다.</b> 축하해 주시는 마음만 감사히 받겠습니다.</li>
+        <li><b>화환과 꽃은 받지 않습니다.</b> 대신 그 마음을 샘물 호스피스 후원으로 전해 주세요.
+          <a class="nbtn" href="#giving">꽃 대신 나눔 안내 <span>→</span></a></li>
         <li><b>작품은 눈으로만 감상해 주세요.</b> 손으로 만지거나 기대면 작품이 상할 수 있습니다.</li>
         <li><b>음식물과 음료는 전시장 밖에서 드셔 주세요.</b></li>
         <li><b>사진 촬영은 자유입니다.</b> 작품 사진을 많이 찍어서 MOMENTS에 꼭 올려 주세요.
@@ -333,6 +343,36 @@ form label.slot:has(input:checked){border-color:var(--ultra);color:var(--ultra)}
   <main class="page" id="p-admin">
     <div class="ph"><h1>ADMIN</h1><p>사진 승인 · RSVP 명단</p></div>
     <div class="adm" id="adm"></div>
+  </main>
+
+  <!-- GIVING -->
+  <main class="page" id="p-giving">
+    <div class="ph"><h1>GIVING</h1><p>꽃과 화환 대신, 나눔</p></div>
+    <div class="sec">
+      <h2>MESSAGE</h2>
+      <h3 class="gvh">넘쳐흐르는 마음,<br>누군가에게 닿는 희망.</h3>
+      <p class="gvlead">꽃과 화환 대신 따뜻한 마음을 전해주세요.</p>
+      <p>학생들의 노력과 열정이 담긴 이번 전시회가 축하를 넘어 또 다른 의미 있는 나눔으로 이어지기를 바랍니다.</p>
+      <p>이번 전시회에서는 화환과 꽃을 대신하여 샘물 호스피스에 후원금을 전달하고자 합니다.</p>
+      <p>샘물 호스피스는 죽음의 고통 앞에 있는 말기 암 환자와 그 가족들을 섬기며, 삶의 마지막 순간까지 존엄과 사랑이 함께할 수 있도록 돕고 있습니다.</p>
+      <p>여러분의 축하가 누군가에게 따뜻한 위로가 될 수 있도록 함께해 주세요.</p>
+    </div>
+    <div class="sec">
+      <h2>기부 안내</h2>
+      <div class="acct">
+        <small>기부 단체</small><b>샘물 호스피스</b>
+        <small>입금 계좌</small><b id="acct">신한은행 100-036-579478</b>
+        <small>예금주</small><b>엘리트 글로벌 스칼라</b>
+        <button class="copy" onclick="copyAcct(this)">계좌번호 복사</button>
+      </div>
+      <p class="gnote" style="margin-top:12px">※ 기부금은 엘리트 글로벌 스칼라 계좌로 일괄 취합한 후 샘물 호스피스에 전달할 예정입니다.</p>
+    </div>
+    <div class="sec">
+      <h2>기부금 영수증 발급 안내</h2>
+      <p>기부금 영수증 발급을 희망하시는 분은 입금 후 아래 신청서를 작성해 주세요.</p>
+      <a class="nbtn" href="https://form.typeform.com/to/aSrK7bvn" target="_blank" rel="noopener">기부금 영수증 신청서 작성 <span>→</span></a>
+      <p class="gvthanks">여러분의 따뜻한 마음에 진심으로 감사드립니다.</p>
+    </div>
   </main>
 
   <!-- MAP -->
@@ -424,9 +464,10 @@ function openA(i){const a=ARTISTS[i];
   ${(a.b.length||a.photo)?`<h4>${a.b.length?'CV':'ARTIST'}</h4><div class="cv"><div class="cvl">${a.photo==='placeholder'?`<div class="idphoto empty" role="img" aria-label="${a.ko} 작가 사진 자리"><span>작가 사진</span><small>준비 중</small></div>`:a.photo?`<img class="idphoto" src="${a.photo}" alt="${a.ko} 작가 사진">`:''}${a.ig?`<a class="ig" href="${a.igurl}" target="_blank" rel="noopener">${a.igtype==='vsco'?'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>':'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>'}<span>${a.ig}</span></a>`:''}</div><ul>${a.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
   </div><button class="close" onclick="closeM()">닫기</button>`;
   document.getElementById('modal').classList.add('on');document.getElementById('sheet').scrollTop=0}
+function copyAcct(b){const t='100-036-579478';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='계좌번호 복사',1600)}).catch(()=>{b.textContent='100-036-579478'})}
 function closeM(){document.getElementById('modal').classList.remove('on');if(/^#artists\//.test(location.hash)){try{history.replaceState(null,'','#artists')}catch(e){location.hash='artists'}}}
 
-const PAGES=['about','artists','rsvp','moments','map','admin'];
+const PAGES=['about','artists','rsvp','moments','map','giving','admin'];
 // 작가별 바로가기 주소: …/overflow/#artists/hawon 처럼 열면 그 작가 화면이 바로 뜸 (ARTISTS 순서와 같아야 함)
 const SLUGS=['hawon','sua','seungju','yedam','soyun'];
 let curPage=null;
@@ -438,7 +479,7 @@ function show(){const h=location.hash.slice(1);const m=h.match(/^artists\/([a-z]
   if(ai>=0)openA(ai);else document.getElementById('modal').classList.remove('on')}
 function go(h){location.hash=h;if(!h)show()}
 // 새로 열거나 새로고침하면 첫 화면에서 시작. 바로 열려야 하는 주소(관리자·RSVP·작가)만 예외.
-if(location.hash&&!/^#(admin|rsvp|artists(\/[a-z]+)?)$/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+if(location.hash&&!/^#(admin|rsvp|giving|artists(\/[a-z]+)?)$/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
 window.addEventListener('hashchange',show);show();
 setTimeout(()=>document.getElementById('splash').classList.add('hide'),1400);
 
