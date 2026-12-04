@@ -27,11 +27,11 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
-    // MOMENTS: 누구나 '대기' 상태로만 올림 → 관리자가 승인해야 공개
+    // MOMENTS: 올리면 바로 공개('approved'). 관리자는 삭제 가능. ('pending'은 예전 화면이 열려 있는 폰을 위해 계속 받음)
     match /moments/{id} {
       allow create: if request.auth != null
         && request.resource.data.keys().hasOnly(['name','caption','img','status','uid','createdAt'])
-        && request.resource.data.status == 'pending'
+        && request.resource.data.status in ['approved', 'pending']
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.img is string
         && request.resource.data.img.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')

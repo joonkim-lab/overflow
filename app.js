@@ -96,8 +96,8 @@ $('mo-send').onclick = async () => {
   try {
     if (fb) {
       const u = await guest();
-      await fb.addDoc(fb.collection(fb.db, 'moments'), { ...data, status: 'pending', uid: u.uid, createdAt: fb.serverTimestamp() });
-      toast('보냈어요! 확인 후 공개됩니다.');
+      await fb.addDoc(fb.collection(fb.db, 'moments'), { ...data, status: 'approved', uid: u.uid, createdAt: fb.serverTimestamp() });
+      toast('올렸어요! MOMENTS에 바로 보여요.'); loadMoments();
     } else {
       previewList.unshift(data); renderGrid(previewList);
       toast('미리보기: 저장되지 않고 화면에만 보여요.');
@@ -135,25 +135,38 @@ async function renderAdmin() {
     return;
   }
   box.innerHTML = `<p style="font-size:13px;color:#666">${esc(u.email)} <button class="btn" id="adm-out" style="padding:4px 8px;font-size:12px;margin-left:6px">로그아웃</button></p>
-    <h3>PENDING PHOTOS</h3><div id="adm-pend">불러오는 중…</div>
+    <h3>PHOTOS</h3><div id="adm-pend">불러오는 중…</div>
     <h3>RSVP</h3><div id="adm-rsvp">불러오는 중…</div>`;
   $('adm-out').onclick = async () => { await fb.signOut(fb.auth); renderAdmin(); };
 
+  // 사진은 올리면 바로 공개(승인 없음). 관리자는 여기서 지울 수 있고, 예전 '대기' 사진은 공개하거나 지움.
+  const loadPhotos = async () => {
+    const all = await fb.getDocs(fb.collection(fb.db, 'moments'));
+    const docs = all.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    const pend = docs.filter(m => m.status !== 'approved'), live = docs.filter(m => m.status === 'approved');
+    const card = (m, wait) => `<div class="pend" data-id="${esc(m.id)}"><img src="${safeSrc(m.img)}" alt=""><div class="meta"><b>${esc(m.name || '이름 없음')}</b><br>${esc(m.caption)}</div><div class="act">${wait ? '<button class="btn pri" data-a="ok">공개</button>' : ''}<button class="btn del" data-a="del">삭제</button></div></div>`;
+    $('adm-pend').innerHTML =
+      (pend.length ? `<p class="note">대기 중 ${pend.length}장 (예전 방식으로 올라온 사진)</p><p style="margin:8px 0 12px"><button class="btn pri" id="adm-all">대기 ${pend.length}장 모두 공개</button></p>${pend.map(m => card(m, true)).join('')}` : '') +
+      `<p class="note" style="margin-top:${pend.length ? 22 : 0}px">공개 중 ${live.length}장</p>${live.map(m => card(m, false)).join('') || ''}`;
+    const all_ = $('adm-all');
+    if (all_) all_.onclick = async () => {
+      all_.disabled = true; all_.textContent = '공개하는 중…';
+      try { for (const m of pend) await fb.updateDoc(fb.doc(fb.db, 'moments', m.id), { status: 'approved' }); toast(pend.length + '장 공개했어요'); }
+      catch (err) { console.error(err); toast('일부만 공개됐어요. 다시 눌러 주세요.'); }
+      loadPhotos(); loadMoments();
+    };
+  };
   try {
-    const ps = await fb.getDocs(fb.query(fb.collection(fb.db, 'moments'), fb.where('status', '==', 'pending')));
-    const pend = $('adm-pend');
-    if (ps.empty) pend.innerHTML = '<p class="note">승인 대기 중인 사진이 없어요.</p>';
-    else {
-      pend.innerHTML = ps.docs.map(d => { const m = d.data(); return `<div class="pend" data-id="${esc(d.id)}"><img src="${safeSrc(m.img)}" alt=""><div class="meta"><b>${esc(m.name || '이름 없음')}</b><br>${esc(m.caption)}</div><div class="act"><button class="btn pri" data-a="ok">승인</button><button class="btn del" data-a="del">삭제</button></div></div>`; }).join('');
-      pend.onclick = async e => {
-        const b = e.target.closest('button[data-a]'); if (!b) return;
-        const card = b.closest('.pend'); const ref = fb.doc(fb.db, 'moments', card.dataset.id);
-        try {
-          if (b.dataset.a === 'ok') await fb.updateDoc(ref, { status: 'approved' }); else await fb.deleteDoc(ref);
-          card.remove(); toast(b.dataset.a === 'ok' ? '공개했어요' : '삭제했어요'); loadMoments();
-        } catch (err) { console.error(err); toast('권한이 없거나 실패했어요'); }
-      };
-    }
+    await loadPhotos();
+    $('adm-pend').onclick = async e => {
+      const b = e.target.closest('button[data-a]'); if (!b) return;
+      const card = b.closest('.pend'); const ref = fb.doc(fb.db, 'moments', card.dataset.id);
+      if (b.dataset.a === 'del' && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '정말 삭제?'; setTimeout(() => { b.dataset.sure = ''; b.textContent = '삭제'; }, 3000); return; }
+      try {
+        if (b.dataset.a === 'ok') await fb.updateDoc(ref, { status: 'approved' }); else await fb.deleteDoc(ref);
+        toast(b.dataset.a === 'ok' ? '공개했어요' : '삭제했어요'); loadPhotos(); loadMoments();
+      } catch (err) { console.error(err); toast('권한이 없거나 실패했어요'); }
+    };
   } catch (e) { console.error(e); $('adm-pend').innerHTML = '<p class="note">권한이 없는 계정이에요. 규칙에 등록된 관리자 이메일인지 확인하세요.</p>'; return; }
 
   try {
